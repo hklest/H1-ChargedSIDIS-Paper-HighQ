@@ -1,307 +1,180 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[aps,prd,reprint,nofootinbib,superscriptaddress]{revtex4-2}
 
-% --- Preamble ---
+% Preamble
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{cite}
+\usepackage{longtable}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Four-Dimensional Cross Sections for Charged-Hadron Production in Deep-Inelastic Scattering at High Q2}}
 
 % Custom commands for physics notation
 \newcommand{\Qsq}{Q^{2}}
 \newcommand{\pTh}{p_{T,h}}
 \newcommand{\hplus}{h^{+}}
 \newcommand{\hminus}{h^{-}}
-\newcommand{\GeV}{\mathrm{GeV}}
-\newcommand{\GeVsq}{\mathrm{GeV}^{2}}
-\newcommand{\pbinv}{\mathrm{pb}^{-1}}
-\newcommand{\nb}{\mathrm{nb}}
+\newcommand{\GeV}{\ensuremath{\mathrm{GeV}}}
+\newcommand{\GeVsq}{\ensuremath{\mathrm{GeV}^{2}}}
+\newcommand{\pbinv}{\ensuremath{\mathrm{pb}^{-1}}}
+\newcommand{\nb}{\ensuremath{\mathrm{nb}}}
 \newcommand{\Lumi}{\mathcal{L}}
-\newcommand{\Crad}{C_{\mathrm{rad}}}
 \newcommand{\ep}{e p}
-\newcommand{\Cgam}{C_{\gamma\mathrm{Born}}}
-\newcommand{\draft}[1]{\textcolor{red}{#1}}
+\newcommand{\Ah}{A^{h}}
+\providecommand{\phih}{\phi_{h}}
+\renewcommand{\draft}[1]{\textcolor{red}{#1}}
 
-\title{Measurement of Semi-Inclusive Charged-Hadron Cross Sections in Deep-Inelastic $ep$ Scattering at High $Q^{2}$}
-\author{H1 Collaboration}
-\date{\draft{DRAFT, \today}}
+% Allow large two-column figures to share a page with text
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\renewcommand{\floatpagefraction}{0.85}
 
+\raggedbottom
 \begin{document}
 
-\maketitle
+\title{Four-Dimensional Cross Sections for Charged-Hadron Production in Deep-Inelastic Scattering at High \texorpdfstring{$Q^{2}$}{Q2}}
+\author{\draft{H1 Collaboration author list pending}}
+\affiliation{\draft{Collaboration affiliations pending}}
+\date{\today}
 
 \begin{abstract}
-Cross sections for the semi-inclusive production of charged hadrons in deep-inelastic electron--proton scattering are measured at high negative four-momentum transfer squared, $150<\Qsq<20\,000~\GeVsq$, and inelasticity $0.1<y<0.7$. The data were recorded with the H1 detector at HERA at a centre-of-mass energy of $319~\GeV$ and correspond to an integrated luminosity of $351~\pbinv$. Positively and negatively charged hadrons are measured separately, without particle identification, as functions of $\Qsq$, Bjorken $x$, the hadron energy fraction $z$, and the hadron transverse momentum $\pTh$ with respect to the virtual photon in the photon--proton centre-of-mass frame, in 245 bins per charge. The measurement is corrected for detector effects by iterative Bayesian unfolding and for QED radiation from the lepton line to the Born level of single-photon exchange. Integrated over the measured phase space, the cross sections are $10.99~\nb$ for $\hplus$ and $10.68~\nb$ for $\hminus$, and the median total uncertainty is 8.6\% for $\hplus$ and 9.3\% for $\hminus$. The $\pTh$ spectra harden with increasing $z$, and the ratio of positive to negative hadron production rises with $x$ and generally with $z$. Integrated over $z>0.2$, it grows from 1.02 at the lowest $x$ to 1.49 at $\Qsq>1500~\GeVsq$. The data are compared with Monte Carlo event generators and with a global fit of transverse-momentum-dependent parton distributions and fragmentation functions.
+Cross sections for the semi-inclusive production of charged hadrons in deep-inelastic electron--proton scattering are measured at high negative four-momentum transfer squared, $150<\Qsq<20\,000~\GeVsq$, and inelasticity $0.1<y<0.7$. The data were recorded with the H1 detector at HERA at a center-of-mass energy of $319~\GeV$ and correspond to an integrated luminosity of $351~\pbinv$. Positive and negative hadrons are measured separately as functions of $\Qsq$, Bjorken $x$, the hadron energy fraction $z$, and the hadron transverse momentum $\pTh$ in the photon--proton center-of-mass frame. Results are given at the Born level of single-photon exchange in 242 bins for each charge, with a median total uncertainty of 7.9\% for $\hplus$ and 8.5\% for $\hminus$. Integrated over the measured phase space, the cross sections are $10.68~\nb$ for $\hplus$ and $10.37~\nb$ for $\hminus$. The $\pTh$ spectra become harder with increasing $z$. For $z>0.2$, the asymmetry between positive and negative hadrons rises from 0.01 at the lowest $x$ to 0.20 at $\Qsq>1500~\GeVsq$, where valence $u$ quarks dominate. Event generators reproduce the summed cross section to within 17\% but differ from the data in the shapes of the spectra. A global fit of transverse-momentum-dependent distributions, extrapolated from fixed-target energies, reproduces the overall normalization but predicts $\pTh$ spectra that are too hard. A collinear calculation at $\mathcal{O}(\alpha_{s}^{2})$, available for $1<\pTh<8~\GeV$, lies about 30\% below the data.
 \end{abstract}
+
+\maketitle
 
 %==============================================================================
 \section{Introduction}
 \label{sec:intro}
 
-In semi-inclusive deep-inelastic scattering (SIDIS), $ep\to e'hX$, a hadron $h$ is measured in coincidence with the scattered lepton. Its energy fraction $z$ and its transverse momentum $\pTh$ relative to the virtual photon give access to the transverse motion of quarks in the proton and in hadronization. For $\pTh\ll zQ$, transverse-momentum-dependent (TMD) factorization expresses the cross section through TMD parton distribution functions and fragmentation functions, whose dependence on the hard scale $Q$ is predicted by QCD evolution~\cite{Collins:2011zzd,Scimemi:2019cmh}. For $\pTh\sim zQ$, collinear factorization applies instead. SIDIS is the process in which TMD distributions and fragmentation functions enter together, and it is a central part of the physics programme of the future Electron-Ion Collider~\cite{AbdulKhalek:2021gbh}.
+When a high-energy lepton scatters off a proton, the struck quark fragments into a jet of hadrons. In semi-inclusive deep-inelastic scattering (SIDIS), $ep\to e'hX$, one of these hadrons is measured together with the scattered lepton. The hadron carries a fraction $z$ of the energy of the exchanged photon and a transverse momentum $\pTh$ relative to the photon direction. The $z$ distribution reflects how quarks turn into hadrons. The $\pTh$ distribution is sensitive to the transverse motion of quarks inside the proton, to the transverse momentum acquired in hadronization, and to gluon radiation.
 
-Global analyses extract unpolarized TMDs at N$^{3}$LL accuracy and beyond~\cite{Bacchetta:2022awv,Bacchetta:2024qre,Moos:2025exp}. Their SIDIS input consists of the charged-hadron multiplicities from the fixed-target experiments HERMES~\cite{HERMES:2012uyd} and COMPASS~\cite{COMPASS:2017mvk}, which lie at $\Qsq$ below about $10^{2}~\GeVsq$. The constraints at higher scales come from Drell--Yan production, which does not involve fragmentation. At HERA, charged-particle production at high $\Qsq$ has been studied through scaled-momentum spectra in the Breit frame, integrated over transverse momentum~\cite{ZEUS:2002vaz}, and through azimuthal asymmetries~\cite{ZEUS:2000esx}. Charged-particle spectra and multiplicity distributions were measured at $5<\Qsq<100~\GeVsq$~\cite{H1:2013qsm,H1:2020zpd}.
+Two theoretical descriptions apply in different regions of $\pTh$. For $\pTh\ll zQ$, transverse-momentum-dependent (TMD) factorization expresses the cross section through TMD parton distributions and fragmentation functions, and QCD predicts how these evolve with the hard scale $Q$~\cite{Collins:2011zzd,Scimemi:2019cmh}. For $\pTh\sim zQ$, the transverse momentum comes from the emission of hard partons, and collinear factorization applies.
 
-This paper presents cross sections for inclusive charged-hadron production in SIDIS at $150<\Qsq<20\,000~\GeVsq$, measured simultaneously as functions of $\Qsq$, $x$, $z$, and $\pTh$ and separately for positive and negative hadrons. The cross sections are given at the Born level and are directly comparable with calculations. The measurement extends the $\Qsq$ range of SIDIS by more than two orders of magnitude (Fig.~\ref{fig:coverage}). The main results are summarized in a companion letter~\draft{[cite letter]}.
+Global analyses now determine unpolarized TMDs at N$^{3}$LL accuracy and beyond~\cite{Bacchetta:2022awv,Bacchetta:2024qre,Moos:2025exp}. Their SIDIS input comes from the fixed-target experiments HERMES~\cite{HERMES:2012uyd} and COMPASS~\cite{COMPASS:2017mvk}, at $\Qsq$ below about $10^{2}~\GeVsq$. Higher scales are constrained only by Drell--Yan production, which does not involve fragmentation. SIDIS data at high $\Qsq$ close this gap. They test the predicted evolution over a wide range in $Q$ in the same process in which the fragmentation functions are determined. SIDIS is also central to the program of the future Electron-Ion Collider~\cite{AbdulKhalek:2021gbh}.
 
-The paper is organized as follows. Section~\ref{sec:kinematics} defines the kinematic variables and the measured cross section. The detector, the data and simulated samples, and the selection are described in Sec.~\ref{sec:experiment}. Backgrounds, the unfolding, and the radiative correction are discussed in Secs.~\ref{sec:backgrounds}--\ref{sec:radcorr}, and the systematic uncertainties in Sec.~\ref{sec:systematics}. The results are presented in Sec.~\ref{sec:results} and summarized in Sec.~\ref{sec:summary}. The cross sections are tabulated in the appendix.
+Charged-particle production at high $\Qsq$ was studied before at HERA, but not jointly in $z$ and $\pTh$. H1 and ZEUS measured scaled-momentum spectra integrated over transverse momentum~\cite{H1:2007ghd,ZEUS:2010mrq}, H1 observed a charge asymmetry of the hadronic final state~\cite{H1:2009lef}, and ZEUS studied azimuthal asymmetries~\cite{ZEUS:2000esx}. H1 also measured $D^{*\pm}$ production at $100<\Qsq<1000~\GeVsq$~\cite{H1:2009xdq}. Transverse-momentum spectra and multiplicity distributions of charged particles were measured at $5<\Qsq<100~\GeVsq$~\cite{H1:2013qsm,H1:2020zpd}.
 
-\begin{figure}[t]
+This paper presents cross sections for charged-hadron production at $150<\Qsq<20\,000~\GeVsq$, measured simultaneously in $\Qsq$, $x$, $z$, and $\pTh$. They extend the $\Qsq$ range of the multi-differential SIDIS data used in TMD fits by more than two orders of magnitude (Fig.~\ref{fig:coverage}). Positive and negative hadrons are measured separately, which gives access to the flavor of the struck quark. The main results are summarized in a companion letter~\cite{H1:letter}. Technical details and the tabulated data are given in the appendices.
+
+\begin{figure}[tbp]
 \centering
-\includegraphics[width=0.62\textwidth]{figures/fig_kinematic_coverage_xQ2_H1.pdf}
-\caption{Kinematic coverage of this measurement in the $(x,\Qsq)$ plane, divided into the seven $(\Qsq,x)$ cells of Table~\ref{tab:binning}, compared with the SIDIS measurements of HERMES and COMPASS and with the JLab 12~GeV programme.}
+\includegraphics[width=\columnwidth]{figures/fig_coverage.pdf}
+\caption{Kinematic coverage of this measurement in the $(x,\Qsq)$ plane for $0.1<y<0.7$, divided into the seven $(\Qsq,x)$ cells of Table~\ref{tab:binning}. The points are selected H1 events. The regions covered by the SIDIS measurements of HERMES and COMPASS and by the JLab 12~GeV program are shown for comparison.}
 \label{fig:coverage}
 \end{figure}
 
 %==============================================================================
-\section{Kinematics and observables}
+\section{Definition of the measurement}
 \label{sec:kinematics}
 
-With $k$ and $k'$ the four-momenta of the incoming and scattered lepton, $P$ that of the incoming proton, and $P_{h}$ that of the measured hadron, the DIS variables are
+Let $k$ and $k'$ be the four-momenta of the incoming and scattered lepton, $P$ that of the proton, and $P_{h}$ that of the hadron. With $q=k-k'$, the kinematic variables are $\Qsq=-q^{2}$, $W^{2}=(P+q)^{2}$, and
 \begin{equation}
-  q=k-k', \qquad \Qsq=-q^{2}, \qquad x=\frac{\Qsq}{2P\cdot q}, \qquad y=\frac{P\cdot q}{P\cdot k}, \qquad W^{2}=(P+q)^{2}.
+  x=\frac{\Qsq}{2P\cdot q}, \quad y=\frac{P\cdot q}{P\cdot k}, \quad z=\frac{P\cdot P_{h}}{P\cdot q}.
   \label{eq:dis}
 \end{equation}
-The hadron is characterized by
-\begin{equation}
-  z=\frac{P\cdot P_{h}}{P\cdot q}, \qquad \pTh\equiv\left|\vec{P}_{h,T}\right|_{\gamma^{*}p},
-  \label{eq:sidis}
-\end{equation}
-where $\pTh$ is the transverse momentum of the hadron with respect to the virtual-photon direction in the $\gamma^{*}p$ centre-of-mass frame. Hadrons are measured in the current hemisphere of this frame, into which the struck quark fragments. This corresponds to $x_{F}=2\,\vec{p}^{\,*}_{h}\cdot\hat{P}^{*}/W<0$, where $\vec{p}^{\,*}_{h}$ is the hadron momentum in the $\gamma^{*}p$ centre-of-mass frame and $\hat{P}^{*}=-\hat{q}^{*}$ the proton direction in that frame.
+The transverse momentum $\pTh$ is defined relative to the virtual-photon direction in the $\gamma^{*}p$ center-of-mass frame. Hadrons are measured in the current hemisphere of this frame, into which the struck quark fragments. This corresponds to $x_{F}=2\,\vec{p}^{\,*}_{h}\cdot\hat{P}^{*}/W<0$, where $\vec{p}^{\,*}_{h}$ is the hadron momentum and $\hat{P}^{*}$ the proton direction in the $\gamma^{*}p$ frame.
 
-The measured observable is the Born-level cross section in a bin of $(\Qsq,x,z,\pTh)$,
-\begin{equation}
-  \sigma_{\mathrm{bin}}=\frac{\Cgam\,N^{\mathrm{unf}}}{\Lumi},
-  \qquad
-  \frac{\mathrm{d}^{4}\sigma}{\mathrm{d}\Qsq\,\mathrm{d}x\,\mathrm{d}z\,\mathrm{d}\pTh}=\frac{\sigma_{\mathrm{bin}}}{\Delta\Qsq\,\Delta x\,\Delta z\,\Delta\pTh},
+Charged hadrons are charged pions, kaons, protons, and antiprotons, without further identification. Decay products of short-lived resonances and of heavy-flavor hadrons are included. Those of $K^{0}_{S}$, $K^{0}_{L}$, $\Lambda$, $\Sigma^{\pm}$, $\Xi$, and $\Omega$ are excluded.
+
+The cross section is measured in bins of $(\Qsq,x,z,\pTh)$ as
+\begin{align}
+  \sigma_{\mathrm{bin}} &= \frac{c_{\mathrm{rad},\gamma}\,N^{\mathrm{unf}}}{\Lumi}, \nonumber\\
+  \frac{\mathrm{d}^{4}\sigma}{\mathrm{d}\Qsq\,\mathrm{d}x\,\mathrm{d}z\,\mathrm{d}\pTh} &= \frac{\sigma_{\mathrm{bin}}}{\Delta\Qsq\,\Delta x\,\Delta z\,\Delta\pTh},
   \label{eq:xsec}
+\end{align}
+where $N^{\mathrm{unf}}$ is the number of hadrons after correction for detector effects, $\Lumi$ the integrated luminosity, and $c_{\mathrm{rad},\gamma}$ the radiative correction. The cross section refers to the Born level of single-photon exchange with fixed $\alpha(0)=1/137.036$, without $Z$ exchange, QED radiation, or vacuum polarization. At this level the $e^{+}p$ and $e^{-}p$ cross sections are equal.
+
+\begin{table}[tbp]
+\centering
+\caption{The binning of the measurement. Each of the seven $(\Qsq,x)$ cells is divided into the same seven $z$ and five $\pTh$ intervals.}
+\label{tab:binning}
+\begin{ruledtabular}
+\begin{tabular}{ll}
+\bfseries\boldmath $\Qsq$ ($\GeVsq$) & \bfseries\boldmath Intervals in $x$ \\
+\hline
+\textbf{150--300} & \textbf{0.0021--0.0071}, \textbf{0.0071--0.030} \\
+\textbf{300--700} & \textbf{0.0042--0.016}, \textbf{0.016--0.069} \\
+\textbf{700--1500} & \textbf{0.0099--0.034}, \textbf{0.034--0.150} \\
+\textbf{1500--20\,000} & \textbf{0.021--1} \\
+\hline
+$z$ edges & 0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1 \\
+$\pTh$ edges ($\GeV$) & 0, 0.5, 1, 2, 4, 8 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The binning of Table~\ref{tab:binning} has 245 bins per charge, of which 242 are published. In the other three, at $z<0.05$ and $4<\pTh<8~\GeV$ in the upper $x$ interval of the three lower $\Qsq$ ranges, only 1--4\% of the hadrons lie within the track acceptance. They contribute less than 0.02\% of the cross section and are included in all integrated results.
+
+The cross sections refer to the full current hemisphere, with no requirement on the hadron in the laboratory frame. They are extrapolated from the track acceptance, $|\eta|<1.6$ and $p_{T}>0.15~\GeV$ in the laboratory, with the help of simulation. The extrapolated part is about 32\% of the integrated cross section. It is concentrated at low $z$, where it amounts to 43\% for $z<0.05$, compared with 6\% at larger $z$.
+
+The dependence on the hadron charge is expressed through the charge asymmetry
+\begin{equation}
+  \Ah = \frac{\sigma_{\mathrm{bin}}(\hplus)-\sigma_{\mathrm{bin}}(\hminus)}{\sigma_{\mathrm{bin}}(\hplus)+\sigma_{\mathrm{bin}}(\hminus)}.
+  \label{eq:asym}
 \end{equation}
-where $N^{\mathrm{unf}}$ is the number of hadrons in the bin after correction for detector effects, $\Lumi$ the integrated luminosity, and $\Cgam$ the radiative correction of Sec.~\ref{sec:radcorr}. The tables give $\sigma_{\mathrm{bin}}$ together with the bin volume; the figures show the bin-averaged density. A prediction must be integrated over the same four-dimensional bin before comparison. For the highest-$\Qsq$ cell, the upper $x$ boundary is the physical limit $x=1$.
-
-The particle-level phase space is defined by
-\begin{itemize}
-  \item $150<\Qsq<20\,000~\GeVsq$ and $0.1<y<0.7$;
-  \item charged pions, kaons, protons, and antiprotons, $|\mathrm{PDG}|\in\{211,321,2212\}$, with laboratory pseudorapidity $|\eta|<1.6$, in the current hemisphere of the $\gamma^{*}p$ frame, $x_{F}<0$. Hadrons from decays of short-lived resonances and of heavy-flavour hadrons are included. Decay products of $K^{0}_{S}$, $K^{0}_{L}$, $\Lambda$, $\Sigma^{\pm}$, $\Xi$, and $\Omega$ are excluded. \draft{[Confirm whether the particle-level definition also contains the laboratory $p_{T}>0.15~\GeV$ requirement.]}
-\end{itemize}
-The Born level is pure single-photon exchange with the fixed fine-structure constant $\alpha(0)=1/137.036$, without $Z$-boson exchange, photon--$Z$ interference, QED radiation, or one-loop corrections, including vacuum polarization. At this level the $e^{+}p$ and $e^{-}p$ cross sections are equal. The measurement uses the luminosity-weighted combination of the $e^{+}p$ and $e^{-}p$ data. \draft{[Quote the $e^{+}p$ and $e^{-}p$ luminosities and the residual lepton-beam polarization of the combined sample.]} Integrated cross sections at the Born level including $Z$-boson exchange are given for reference in Sec.~\ref{sec:radcorr}.
-
-The ratio $R=\sigma_{\mathrm{bin}}(\hplus)/\sigma_{\mathrm{bin}}(\hminus)$ is also presented. Because both charges are measured in the same events, $R$ is independent of the inclusive DIS normalization and equals the ratio of the corresponding hadron multiplicities.
+Both charges are measured in the same events, so the luminosity cancels and $\Ah$ equals the asymmetry of the hadron multiplicities.
 
 %==============================================================================
 \section{Experimental method}
 \label{sec:experiment}
 
-\subsection{The H1 detector}
+\subsection{Detector, data, and simulation}
 
-The H1 detector is described in detail in Refs.~\cite{H1:1996jzy,H1:1996cvd}. Charged-particle tracks are reconstructed in the central tracking detector, whose main components are the two central jet chambers (CJC) in a solenoidal magnetic field. The scattered lepton is measured in the liquid-argon (LAr) calorimeter, which also measures the hadronic final state together with the tracking detectors. The hadronic final state is reconstructed with an energy-flow algorithm combining tracks and calorimeter clusters~\cite{Peez:2005Hadroo2}, following the standard H1 high-$\Qsq$ reconstruction and calibration~\cite{Kogler:2011zz,Britzger:2013}. The DIS kinematics are reconstructed with the $e\Sigma$ method~\cite{Bassler:1994uq,Bassler:1997tv}, which combines the scattered-lepton and hadronic-final-state measurements. The variables $\Qsq$, $x$, $y$, $z$, and $\pTh$ are computed from the virtual photon reconstructed in this way, and the particle-level cross sections use the corresponding generator-level variables.
+The H1 detector is described in Refs.~\cite{H1:1996jzy,H1:1996cvd}. Charged particles are measured in the central tracking detector at polar angles $15^{\circ}<\theta<165^{\circ}$ with respect to the proton beam direction. Its main components are two concentric central jet chambers (CJC) in a solenoidal field of $1.16~\mathrm{T}$, with a transverse-momentum resolution of $\sigma(p_{T})/p_{T}=0.2\%\,p_{T}/\GeV\oplus1.5\%$. The scattered lepton is detected in the liquid-argon (LAr) calorimeter, which covers $4^{\circ}<\theta<154^{\circ}$. The energy resolution is $\sigma(E)/E=11\%/\sqrt{E/\GeV}\oplus1\%$ for electrons and approximately $50\%/\sqrt{E/\GeV}\oplus3\%$ for charged pions.
 
-\subsection{Data and simulated samples}
+The data were recorded from 2003 to 2007, when HERA collided electrons or positrons of $27.6~\GeV$ with protons of $920~\GeV$. They correspond to $190.9~\pbinv$ of $e^{+}p$ and $160.0~\pbinv$ of $e^{-}p$ collisions, known to 2.7\%. \draft{[Lepton-beam polarization to be added.]}
 
-The data were recorded from 2003 to 2007, when HERA collided electrons or positrons of $27.6~\GeV$ with protons of $920~\GeV$, at $\sqrt{s}=319~\GeV$. Four running periods are used, with $e^{+}p$ collisions in 2003--2004 and 2006--2007 and $e^{-}p$ collisions in 2004--2005 and 2006. The combined sample corresponds to an integrated luminosity of $351~\pbinv$, known with an uncertainty of 2.7\%.
+Detector effects are modeled with neutral-current DIS events from two generators, DJANGOH~1.4~\cite{Charchula:1994kf} and RAPGAP~3.1~\cite{Jung:1993gf}. DJANGOH uses LEPTO~\cite{Ingelman:1996mq} for the hard scattering and the color-dipole model of ARIADNE~\cite{Lonnblad:1992tz} for the QCD cascade. RAPGAP combines $\mathcal{O}(\alpha_{s})$ matrix elements with leading-logarithm parton showers. Both include QED radiation from the lepton through HERACLES~\cite{Kwiatkowski:1990es}. The events pass through a GEANT-based~\cite{Brun:1987ma} detector simulation and the same reconstruction as the data.
 
-Detector effects are modelled with fully simulated samples of neutral-current DIS events generated with DJANGOH~1.4~\cite{Charchula:1994kf} and RAPGAP~3.1~\cite{Jung:1993gf}, both with $\Qsq>60~\GeVsq$ and both using the CTEQ6L parton distributions. In DJANGOH, the hard scattering is generated with LEPTO~\cite{Ingelman:1996mq} and the QCD cascade with the colour-dipole model of ARIADNE~\cite{Lonnblad:1992tz}. RAPGAP combines $\mathcal{O}(\alpha_{s})$ matrix elements with leading-logarithm parton showers. Both generators include QED radiation from the lepton line through HERACLES~\cite{Kwiatkowski:1990es}. The samples correspond to integrated luminosities of $10.5~\mathrm{fb}^{-1}$ (DJANGOH) and $9.1~\mathrm{fb}^{-1}$ (RAPGAP) and cover the four running periods. They are passed through a GEANT-based~\cite{Brun:1987ma} simulation of the H1 detector and through the same reconstruction and analysis chain as the data. The simulated events are weighted for the trigger and for the hadronic-interaction cross sections in the detector material. RAPGAP provides the nominal detector response and DJANGOH the alternative. A dedicated DJANGOH sample covers $\Qsq<60~\GeVsq$. Photoproduction is simulated with PYTHIA, and elastic $\rho^{0}$ production with DIFFVM.
+\subsection{Reconstruction and selection}
 
-For the comparison with the data, PYTHIA~8.317~\cite{Bierlich:2022pfr} and SHERPA~3.0.3~\cite{Sherpa:2024mfk} are used at particle level without detector simulation. PYTHIA is run with the dipole shower (\texttt{SpaceShower:\allowbreak dipoleRecoil=on}), Lund string fragmentation, and the NNPDF3.1 LO parton distributions~\cite{Ball:2017nwa}. SHERPA is run with MEPS@NLO merging of MC@NLO matrix elements with up to one extra jet, cluster hadronization, and the NNPDF3.0 NNLO parton distributions~\cite{NNPDF:2014otw}. Both are generated without QED radiation from the lepton line, each with $10^{7}$ events, and analysed with Rivet~\cite{Bierlich:2019rhm} in the particle-level phase space of the measurement. The DJANGOH and RAPGAP predictions are taken from their non-radiative samples.
+The hadronic final state is reconstructed from tracks and calorimeter clusters with an energy-flow algorithm~\cite{Peez:2005Hadroo2}, using the standard H1 high-$\Qsq$ calibration~\cite{Kogler:2011zz,Britzger:2013}. The DIS kinematics, and with them the virtual-photon momentum that defines $z$, $\pTh$, and $x_{F}$, are determined with the $e\Sigma$ method~\cite{Bassler:1994uq,Bassler:1997tv}. It uses both the scattered lepton and the hadronic final state, which reduces the sensitivity to photons radiated by the incoming lepton.
 
-\subsection{Event selection}
+Events are triggered by the scattered lepton in the LAr calorimeter, which must have an energy of at least $11~\GeV$. They must satisfy $150<\Qsq<20\,000~\GeVsq$ and $0.1<y<0.7$. The difference $E-p_{z}$ of the energy and longitudinal momentum, summed over the final state, must exceed $45~\GeV$. It equals $55.2~\GeV$ for fully contained events, so the requirement suppresses photoproduction and hard initial-state radiation. Tracks must come from the primary vertex and satisfy $p_{T}>0.15~\GeV$, $|\eta|<1.6$, and $x_{F}<0$. Tracks within $0.2~\mathrm{rad}$ of the scattered lepton are rejected, because they arise mainly from conversions of photons that it radiates~\cite{H1:2013qsm,H1:2020zpd,Grebenyuk:2012thesis}. The selection, specified in full in Appendix~\ref{app:selection}, yields $3.88$ million tracks.
 
-Events are triggered by the scattered lepton in the LAr calorimeter. The data are required to come from periods with all relevant detector components operational and from colliding bunches. The scattered lepton must have an energy $E_{e'}\geq11~\GeV$ and a polar angle $\theta_{e'}<2.7~\mathrm{rad}$. It must lie in well-instrumented regions of the LAr calorimeter. Its impact position along the beam axis satisfies $-190<z_{\mathrm{impact}}<15~\mathrm{cm}$ or $z_{\mathrm{impact}}>25~\mathrm{cm}$, and it must avoid the cracks between calorimeter octants, $2^{\circ}<\phi_{\mathrm{octant}}<43^{\circ}$, unless $z_{\mathrm{impact}}>300~\mathrm{cm}$. A run-dependent veto removes regions with trigger efficiency below 100\%. The event vertex must lie within $35~\mathrm{cm}$ of the nominal interaction point. For leptons with $\theta_{e'}<30^{\circ}$, a vertex reconstructed from central tracks alone is also accepted.
-
-Background from beam--gas interactions, beam-halo muons, and cosmic rays is rejected with the standard H1 timing and topological background finders, combined with the ratio $R_{p_{T}}=p_{T}^{\mathrm{had}}/p_{T}^{e}$ of the transverse momenta of the hadronic final state and the lepton. A single finder flag leads to rejection only if it is corroborated by a significant imbalance, $R_{p_{T}}<0.1$ or $R_{p_{T}}<0.5$ depending on the finder. Events with two simultaneous flags are rejected if $R_{p_{T}}>0.1$. This veto removes 0.29\% of the selected events. QED Compton events are rejected by requiring that the event does not contain two electromagnetic clusters of more than $4~\GeV$ each, with a summed energy above $18~\GeV$, that are back-to-back in azimuth, $-\cos\Delta\phi>0.95$.
-
-The final event selection requires
-\begin{equation}
-  150<\Qsq<20\,000~\GeVsq, \qquad 0.1<y<0.7, \qquad E-p_{z}>45~\GeV, \qquad |z_{\mathrm{vtx}}|<35~\mathrm{cm},
-\end{equation}
-where $E-p_{z}$ is the difference of the energy and the longitudinal momentum summed over all final-state particles. It is $2E_{e}=55.2~\GeV$ for fully contained events without initial-state radiation, so the requirement suppresses photoproduction and events with hard initial-state radiation.
-
-\subsection{Track selection}
-
-Charged tracks are selected with laboratory transverse momentum $p_{T}>0.15~\GeV$ and pseudorapidity $|\eta|<1.6$. They must have at least five hits in the CJC, a radial track length of at least $5~\mathrm{cm}$, and a distance of closest approach to the vertex satisfying $|\mathrm{DCA}'|\sin\theta<2~\mathrm{cm}$, and they must be fitted to the primary vertex. Each track must lie in the current hemisphere of the $\gamma^{*}p$ frame, $x_{F}<0$, and its $z$ and $\pTh$ must fall inside the analysis binning. All variables defined in the $\gamma^{*}p$ frame, including $x_{F}$, are computed with the virtual photon reconstructed with the $e\Sigma$ method; at generator level, they are computed with the exchanged virtual photon. At reconstruction level, $x_{F}$ is computed with the pion mass for all tracks, and its sign is measured relative to the proton direction in the $\gamma^{*}p$ frame.
-
-Tracks with an opening angle of less than $0.2~\mathrm{rad}$ to the scattered lepton are rejected, as in previous H1 measurements~\cite{H1:2013qsm,H1:2020zpd}. Tracks close to the lepton arise mainly from conversions of photons radiated by the lepton~\cite{Grebenyuk:2012thesis}. The requirement removes 0.11\% of the true hadrons at generator level, which is corrected for in the unfolding.
-
-Accepted tracks are counted as $\hplus$ or $\hminus$ according to their charge, without particle identification. The charge is misreconstructed for 0.19\% of the tracks.
-
-The measurement is binned in seven $(\Qsq,x)$ cells, seven $z$ intervals, and five $\pTh$ intervals, giving 245 bins per charge (Table~\ref{tab:binning}). At detector level, $\pTh$ is binned twice as finely, with edges $0$, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, and $8~\GeV$, giving 490 detector-level bins per charge. Figure~\ref{fig:phasespace} shows the measured phase space in the $(x,\Qsq)$ plane.
-
-\begin{table}[t]
-\centering
-\caption{The binning of the measurement. Each of the seven $(\Qsq,x)$ cells is divided into the same seven $z$ and five $\pTh$ intervals, giving 245 bins per charge and 490 in total.}
-\label{tab:binning}
-\begin{tabular}{lll}
-\toprule
-Variable & & Bin edges or intervals \\
-\midrule
-$(\Qsq,x)$ & $150<\Qsq<300~\GeVsq$ & $0.0021<x<0.0071$, \quad $0.0071<x<0.030$ \\
- & $300<\Qsq<700~\GeVsq$ & $0.0042<x<0.016$, \quad $0.016<x<0.069$ \\
- & $700<\Qsq<1500~\GeVsq$ & $0.0099<x<0.034$, \quad $0.034<x<0.150$ \\
- & $1500<\Qsq<20\,000~\GeVsq$ & $0.021<x<1$ \\
-$z$ & & 0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1 \\
-$\pTh$ & & 0, 0.5, 1, 2, 4, $8~\GeV$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.6\textwidth]{figures/HERA_xQ2_virtual_photon_eta.pdf}
-\caption{Measured phase space in the $(x,\Qsq)$ plane (shaded). The orange curves are lines of constant virtual-photon pseudorapidity $\eta_{\gamma^{*}}$ in the laboratory frame, with the proton direction positive. Lines of constant $y$ and the kinematic limit $y=1$ are shown for orientation.}
-\label{fig:phasespace}
-\end{figure}
-
-%==============================================================================
-\section{Backgrounds}
+\subsection{Backgrounds}
 \label{sec:backgrounds}
 
-One event-level background consists of DIS events from outside the measured phase space that migrate into it through resolution effects or QED radiation. Migrations from $60<\Qsq<150~\GeVsq$ are part of the simulated detector response. Contributions from $\Qsq<60~\GeVsq$ are estimated with the dedicated DJANGOH sample and are negligible, 0.005\% of the selected tracks. Diffractive events are part of the measured cross section and are not subtracted.
+Some selected tracks are not hadrons as defined in Sec.~\ref{sec:kinematics}. They are electrons and positrons from photon conversions and from Dalitz and semileptonic decays, or decay products of $K^{0}_{S}$, $K^{0}_{L}$, and $\Lambda$. These backgrounds amount to 7.5\% of the tracks. Most of them are at low $z$, but the fraction is also large in some bins at $z>0.7$ and high $\pTh$ (Fig.~\ref{fig:bgfrac}). The backgrounds are taken as the average of the DJANGOH and RAPGAP predictions and subtracted before the unfolding. The two predictions agree to within 2\% in the integrated yield and differ by a median of 13\% in single bins. A normalization uncertainty of $\pm50\%$, common to all bins and both charges, is assigned and covers these differences with a wide margin. The data themselves do not determine the normalization (Appendix~\ref{app:background}).
 
-Elastic $\rho^{0}$ production, estimated with DIFFVM, contributes 0.008\% of the selected tracks in total, 2.7\% in the interval $0.7<z<1$, and at most 40\% of the selected tracks in a single bin. It is neither contained in the signal simulation nor subtracted, and no uncertainty is assigned to it (Sec.~\ref{sec:systematics}). A fit to a two-track exclusive control sample constrains the DIFFVM normalization to $s=0.08\pm0.15$ of its generator cross section, consistent with the factor $1/7.9=0.13$ obtained by extrapolating measured elastic $\rho^{0}$ cross sections to this $\Qsq$, so the unscaled fractions quoted above are upper bounds on the exclusive content. \draft{[$\phi$, $\omega$, and proton-dissociative $\rho^{0}$ production are not yet quantified.]}
+Diffractive events are part of the measured cross section. Elastic $\rho^{0}$ production is not contained in the simulation of the signal. It is not subtracted, because some theoretical frameworks count it as part of the semi-inclusive cross section. Its size is estimated with DIFFVM~\cite{List:1998jz}, scaled to the cross sections measured by H1~\cite{H1:2009cml} and ZEUS~\cite{ZEUS:2007iet}. It is largest at $z>0.7$ and $\pTh<0.5~\GeV$ in the cell of lowest $\Qsq$ and $x$, where it accounts for 2.3\% of the $\hplus$ and 5.2\% of the $\hminus$ tracks, and is below 1\% everywhere above $\Qsq=700~\GeVsq$. Appendix~\ref{app:diffvm} explains how to subtract it.
 
-At track level, three background classes are considered. They are shown in Fig.~\ref{fig:bgfrac} as fractions of the selected tracks.
-\begin{enumerate}
-  \item Electrons and positrons from photon conversions and from Dalitz and semileptonic decays. Misidentified tracks from the scattered lepton are largely removed by the opening-angle requirement.
-  \item Daughters of decays of long-lived neutral hadrons, $K^{0}_{S}$, $K^{0}_{L}$, and $\Lambda$, identified in the simulation by a $K^{0}$, $\bar{K}^{0}$, $K^{0}_{S}$, $K^{0}_{L}$, $\Lambda$, or $\bar{\Lambda}$ ancestor.
-  \item Secondary particles from hadronic interactions in the detector material.
-\end{enumerate}
-The first two classes are concentrated at low $z$. They and the small low-$\Qsq$ contribution are estimated as the average of the DJANGOH and RAPGAP predictions and are subtracted from the measured distributions before unfolding. Of the $3\,877\,298$ selected tracks, they account for $281\,326$, or 7.3\%. The detector-interaction class is removed within the unfolding through the fraction of unmatched tracks in each detector-level bin (Sec.~\ref{sec:unfolding}), so it is not subtracted separately. Charged kaons that decay in flight, and charged kaons produced in detector interactions whose parent is reconstructed, are kept as signal.
-
-Fits of the electron and neutral-hadron templates to data control regions, at large distance of closest approach, do not constrain the two normalizations independently. A $\pm100\%$ uncertainty, fully correlated across bins and charges, is therefore assigned to the subtracted yield (Sec.~\ref{sec:systematics}).
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=0.95\textwidth,height=0.8\textheight,keepaspectratio]{figures/fig_reco_background_fractions_onepage_7col_esigmaphotonxf_20261029.pdf}
-\caption{Fractions of the selected tracks attributed by the simulation to electrons and positrons, to daughters of neutral-hadron decays, and to low-$\Qsq$ events, and their sum, which is subtracted, versus $\pTh$ in the $(\Qsq,x,z)$ intervals of the measurement for both charges. The dashed line shows the fraction from elastic $\rho^{0}$ production estimated with DIFFVM, which is neither subtracted nor assigned an uncertainty. Each panel is labelled with its $(\Qsq,x,z)$ interval and charge.}
-\label{fig:bgfrac}
-\end{figure}
-
-%==============================================================================
-\section{Unfolding}
+\subsection{Unfolding}
 \label{sec:unfolding}
 
-Detector effects are corrected with iterative Bayesian unfolding~\cite{DAgostini:1995fv} using four iterations. Positive and negative hadrons are unfolded separately; a track reconstructed with the wrong charge is treated as an unmatched track in one response and as a lost hadron in the other. The response matrix of each charge is built from RAPGAP and, separately, from DJANGOH. It maps the 490 detector-level bins, plus one row for hadrons lost from the detector-level phase space, onto the 245 particle-level bins, plus one column for detector-level tracks without a matching hadron. It therefore accounts for efficiencies, bin-to-bin migrations, and migrations into and out of the measured phase space. The detector-level opening-angle requirement is applied to the reconstructed tracks only, so that matched hadrons removed by it populate the loss row. The prior is the particle-level distribution of the same generator, including the hadrons lost from the detector-level phase space. The data are unfolded with each of the two responses, and the central result is the per-bin mean of the RAPGAP- and DJANGOH-unfolded results. The unfolding is implemented in a dedicated program and agrees with RooUnfold~\cite{Adye:2011gm} to numerical precision, with a maximum relative difference of $2.6\times10^{-15}$ for both the RAPGAP and DJANGOH responses.
+Detector effects are corrected with iterative Bayesian unfolding~\cite{DAgostini:1995fv} using four iterations, separately for each charge. The response matrix relates 490 detector-level bins, twice as fine in $\pTh$, to the 245 particle-level bins. It accounts for the reconstruction efficiency, for migrations between bins and across the boundaries of the phase space, and for tracks from interactions in the detector material. The data are unfolded once with RAPGAP and once with DJANGOH, each with its own particle-level spectrum as the prior, and the mean is the central result.
 
-The binning was chosen to give adequate purity and acceptance in nearly all bins. The purity, the fraction of tracks reconstructed in a bin that originate from the same particle-level bin, is shown in Fig.~\ref{fig:purity} for the RAPGAP response and, for comparison, the DJANGOH response. It is lowest at high $x$ and high $\pTh$, with a minimum of 9.6\% for $\hplus$ and 10.8\% for $\hminus$. In this region the resolution in the virtual-photon direction is worse, so tracks migrate from the much more populated low-$\pTh$ region into the high-$\pTh$ tail. These bins carry large uncertainties. \draft{[The analysis note foresees that they may be removed from the published set.]}
+Two tests probe the method. In the first, simulated events from one generator are unfolded with the response of the other. The integrated cross section is recovered to within 0.6\%, and the bins deviate by a median of 1.6\%. In the second, the data are unfolded with a regularized matrix inversion, TUnfold~\cite{Schmitt:2012kp}, which uses the simulated spectra differently. The integrated yields agree to within 0.05\% and single bins to about 2\% in the median. At large $z$, where hadrons are few, the two methods differ by a median of 10--12\% for $0.5<z<0.7$ and 38--51\% for $z>0.7$. The data at $z>0.5$ depend more strongly on the prior, and their quoted uncertainties may not fully cover this dependence. Details are given in Appendix~\ref{app:unfolding}.
 
-In the cross-generator closure tests of Fig.~\ref{fig:closure}, detector-level DJANGOH events are unfolded with the RAPGAP response and vice versa, and the results are compared with the particle-level predictions of the generator that provided the input. Bin-by-bin correction factors from RAPGAP, applied to DJANGOH, reproduce the integrated cross sections to 0.12\% for $\hplus$ and 0.07\% for $\hminus$. As a cross-check of the nominal result, the data are also unfolded with the regularized method of TUnfold~\cite{Schmitt:2012kp}, with $\tau=10^{-5}$; the systematic variations are not propagated through this cross-check. It agrees with the nominal result, with $\chi^{2}/\mathrm{ndf}=0.37$ ($\hplus$) and 0.31 ($\hminus$) using the diagonal uncertainties. The 20 bins in which TUnfold returns a negative value are compatible with the nominal result, with a maximum pull of 1.7. In 1000 pseudo-experiments, the median bias is $-0.04\%$ for TUnfold and negligible for the nominal method.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.88\textwidth]{figures/fig_response_purity_hp_7col_esigmaphotonxf_20261029_withdjangoh.pdf}
-\caption{Purity of the RAPGAP (solid) and DJANGOH (dashed) responses for $\hplus$ versus $\pTh$ in all bins of the measurement. Tracks without a matching hadron are included in the denominator. The purity for $\hminus$ is similar. DJANGOH is shown for comparison only. Its generated $z$ spectrum is softer at high $z$ than that of the DJANGOH sample used for the radiative corrections, so high-$z$ differences are not attributed to the QED treatment.}
-\label{fig:purity}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.88\textwidth]{figures/fig_ibu_crossclosure_7col_zoom_z005_esigmaphotonxf_20261029.pdf}
-\caption{Cross-generator closure of the unfolding for $\hplus$ in the four $(\Qsq,x)$ cells with $\Qsq<700~\GeVsq$. Detector-level DJANGOH events unfolded with the RAPGAP response (DJ$\to$RG) and detector-level RAPGAP events unfolded with the DJANGOH response (RG$\to$DJ) are divided by the particle-level prediction of the input generator.}
-\label{fig:closure}
-\end{figure}
-
-%==============================================================================
-\section{Radiative corrections}
+\subsection{Radiative corrections}
 \label{sec:radcorr}
 
-QED radiation from the incoming or outgoing lepton changes the reconstructed kinematics. The unfolded cross sections are corrected to the Born level of Sec.~\ref{sec:kinematics} bin by bin with
+The unfolded cross sections still include QED radiation from the lepton. In each bin they are corrected to the Born level by the factor
 \begin{equation}
-  \Cgam(\mathrm{bin})=\frac{\sigma_{\mathrm{Born}}(\mathrm{bin})}{\sigma_{\mathrm{rad}}(\mathrm{bin})}, \qquad \sigma_{\mathrm{Born}}(\mathrm{bin})=\Cgam(\mathrm{bin})\,\sigma_{\mathrm{unfolded}}(\mathrm{bin}),
+  c_{\mathrm{rad},\gamma} = \frac{\sigma_{\mathrm{Born}}}{\sigma_{\mathrm{rad}}},
 \end{equation}
-where $\sigma_{\mathrm{rad}}$ is the particle-level cross section predicted by DJANGOH with QED radiation from the lepton line and $\sigma_{\mathrm{Born}}$ that of the same generator at the Born level. Both samples are processed with identical selection, binning, hadron definition, and weighting, and each is normalized to its own simulated luminosity. The selection is the particle-level phase space of Sec.~\ref{sec:kinematics}, together with $E-p_{z}>45~\GeV$ computed from the generated final state. This requirement is applied identically to both samples. \draft{[Confirm that the generator-level $E-p_{z}$ is computed from all final-state particles, so that the requirement is inactive at Born level.]} Both beam charges are combined, as in the data.
+calculated with DJANGOH. Here $\sigma_{\mathrm{rad}}$ includes QED radiation, $\gamma$ and $Z$ exchange, and running $\alpha$, for events with $E-p_{z}>45~\GeV$, and $\sigma_{\mathrm{Born}}$ is calculated for single-photon exchange at fixed $\alpha(0)$. The correction averages 0.977 for both charges and lies between 0.71 and 1.03 in individual bins.
 
-Weighted with the unfolded data and integrated over the measured phase space, the correction is $\Cgam=0.977$ for both $\hplus$ and $\hminus$, with values between 0.71 and 1.03 in individual bins. No RAPGAP sample without $Z$-boson exchange is available. The uncertainty is therefore taken from the correction including $Z$ exchange, $\Crad=\sigma_{\mathrm{nonrad}}/\sigma_{\mathrm{rad}}$, where $\sigma_{\mathrm{nonrad}}$ is the cross section with $\gamma$ and $Z$ exchange and with QED radiation switched off. The bin-by-bin difference between the DJANGOH and RAPGAP calculations of $\Crad$, with a median of 0.27\% ($\hplus$) and 0.29\% ($\hminus$) and a maximum of 6.2\%, is taken as an uncertainty. The statistical uncertainty of $\Crad$, with a median of 0.41\% ($\hplus$) and 0.44\% ($\hminus$), is included separately. The correction $\Cgam$ carries both components unchanged as relative uncertainties. The correction is valid for the combined $e^{\pm}p$ sample only.
-
-Applying $\Crad$ in place of $\Cgam$ maps the measured cross sections to the Born level of the full neutral-current process, with $\gamma$ and $Z$ exchange, whereas $\Cgam$ maps them to the Born level of single-photon exchange at fixed $\alpha(0)$. Weighted with the unfolded data, $\Crad$ integrates to 1.072 for both charges. The corresponding integrated cross sections, given for reference only, are $12.06~\nb$ ($\hplus$) and $11.72~\nb$ ($\hminus$). The difference between the two conventions arises from the running of $\alpha$, which is absent at fixed $\alpha(0)$, and from $Z$-boson exchange.
+A second factor, $c_{\mathrm{rad},\gamma Z}$, removes only the QED radiation. It gives the Born level of the full neutral-current process, with $\gamma$ and $Z$ exchange and running $\alpha$, and averages 1.07. The integrated cross sections at this level are $11.71~\nb$ for $\hplus$ and $11.38~\nb$ for $\hminus$. They are larger than at the single-photon level mainly because $\alpha$ runs, which raises the cross section by 8.5\% at $\Qsq=200~\GeVsq$ and by 11.7\% at $3000~\GeVsq$.
 
 %==============================================================================
 \section{Systematic uncertainties}
 \label{sec:systematics}
 
-The uncertainty components and their median values are listed in Table~\ref{tab:syst}, and their dependence on $\pTh$ is shown in Fig.~\ref{fig:syst}. All relative components refer to the unfolded result of the background-subtracted data.
+Each source of uncertainty is varied in the simulation, and the change of the unfolded result is taken as the uncertainty. Table~\ref{tab:syst} in Appendix~\ref{app:systematics} lists all sources. The largest in a typical bin are the statistical uncertainty of the data, with a median of 4.1\% for $\hplus$ and 4.4\% for $\hminus$, and the luminosity and the energy scale of the scattered lepton, each with 2.7\%. The lepton energy enters $\Qsq$, $x$, and the direction of the virtual photon, and so affects every bin. The statistical uncertainty includes the correlation between tracks of the same event.
 
-\begin{itemize}
-  \item \textit{Statistical uncertainty.} It is the standard deviation of the results from 1000 Poisson replicas of the data, each propagated through the unfolding.
-  \item \textit{Unfolding.} The model uncertainty is half the difference between the results with the RAPGAP and DJANGOH responses, relative to their mean, or its simulation-statistical noise level if larger. The regularization uncertainty is the change for $\pm1$ iteration. The dependence on the prior distribution of the hadron azimuth $\phi_{h}$ is estimated by unfolding with a prior that is flat in $\phi_{h}$ and taking half of the larger deviation of the two generators. The statistical uncertainty of the simulated response matrix is propagated through the unfolding. A per-bin closure uncertainty, correlated between the charges, is derived from toy studies with two particle-level models, DJANGOH and a data-like truth, as the rms of the mean toy bias relative to the unfolded yield; it is calibrated on the coverage of held-out truth models.
-  \item \textit{Scattered lepton and hadronic final state.} The lepton energy is shifted by 1\% and its polar angle by 1~mrad. The hadronic energy scales of jets and of the remaining clusters are each shifted by 2\%, and the hadronic polar angle by 1~mrad. Each shift is applied to the simulation and propagated through the response and the unfolding, and the absolute difference is taken as a symmetric uncertainty. The resolution of the hadronic $E-p_{z}$ is varied by an additional smearing in the simulation. The residual difference between data and simulation in the rate of migrations across the $\Qsq$ and $x$ bin edges is also taken as an uncertainty. With the $e\Sigma$ method the hadronic-final-state shifts enter through the reconstructed kinematics. They also enter through the $E-p_{z}$ requirement, which is re-evaluated in each shifted simulation. Summed over the six shifted samples, each of about $2.6\times10^{7}$ reconstructed events, $60\,039$ events enter and $63\,695$ leave the selection, mainly for the upward and downward shifts, respectively.
-  \item \textit{Tracking efficiency.} The track-reconstruction efficiency is shifted by 0.5\%.
-  \item \textit{Detector interactions.} The effect of removing the detector-interaction class within the response is taken as the quadrature sum of its model and statistical parts. The simulated probability for hadrons to be lost in the detector material is varied by $\pm100\%$, with lost hadrons treated as unreconstructed, and the normalization of the contribution of non-primary tracks is varied.
-  \item \textit{Radiative correction.} The uncertainty combines the DJANGOH--RAPGAP difference and the statistical uncertainty of the correction including $Z$ exchange, carried unchanged by $\Cgam$ (Sec.~\ref{sec:radcorr}).
-  \item \textit{Background subtraction.} The subtracted electron and neutral-hadron yields carry a $\pm100\%$ normalization uncertainty, fully correlated across bins and charges. The same nuisance also varies the daughters of weakly decaying hyperons that are not in the subtracted neutral-hadron class and are removed within the unfolding. This term is combined with half the difference between the DJANGOH and RAPGAP templates, the difference between subtraction before and after unfolding, and the model dependence of the unmatched-track fraction. A $\pm30\%$ variation of the low-$\Qsq$ contribution is treated as a separate component, fully correlated across bins and charges.
-  \item \textit{Elastic $\rho^{0}$ production.} This contribution, estimated with DIFFVM, is neither contained in the signal simulation nor subtracted. No uncertainty is assigned, since some theoretical frameworks include diffractive $\rho^{0}$ production in the semi-inclusive cross section. For a subtraction $\sigma\to\sigma(1-\epsilon_{i}f_{i})$ of the raw and Born cross sections alike, with $\epsilon_{i}f_{i}$ fully correlated across bins and charges ($\rho_{ij}=\epsilon_{i}\epsilon_{j}$), the estimated elastic-$\rho^{0}$ fraction $f_{i}$ at the data-tuned DIFFVM scale, its recommended uncertainty, the conservative 95\% bound, and the sign $\epsilon_{i}$ are given for each bin with the cross sections (supplementary material).
-  \item \textit{Luminosity.} The luminosity uncertainty is 2.7\%, fully correlated across bins and charges.
-\end{itemize}
+Several sources describe the dependence on the simulation. Half the difference between the results obtained with RAPGAP and DJANGOH is assigned as a model uncertainty. An additional extrapolation uncertainty applies in 55 bins, where changes of the simulated spectra outside the track acceptance alter the result beyond the model uncertainty. The dependence on the simulated distribution of the hadron azimuthal angle $\phih$ is tested with a flat prior.
 
-The $\pm100\%$ normalization uncertainty of the background subtraction is motivated by two studies. First, the control-region fits to the tail of the distance-of-closest-approach distribution do not constrain the two normalizations independently (Sec.~\ref{sec:backgrounds}). Second, when a tighter requirement, $|\mathrm{DCA}'|<0.3~\mathrm{cm}$, is propagated consistently through data, response, templates, and unfolding, 86 bins shift by more than three standard deviations, evaluated with 1000 pseudo-experiments, whereas 1.2 are expected. The integrated cross sections change by $-2.4\%$ ($\hplus$) and $-1.4\%$ ($\hminus$). All but two of the significant shifts are covered by the $\pm100\%$ envelope. The two exceptions require 114\% of the envelope for $\hplus$ at $700<\Qsq<1500~\GeVsq$, $0.034<x<0.150$, $z<0.05$, $0.5<\pTh<1~\GeV$, and 104\% for $\hminus$ at $300<\Qsq<700~\GeVsq$, $0.016<x<0.069$, $0.3<z<0.5$, $4<\pTh<8~\GeV$; the $\pm100\%$ uncertainty is retained. Integrated over the measured phase space, the background-normalization uncertainty is 9.1\% ($\hplus$) and 9.4\% ($\hminus$).
+The simulated response was also tested by folding the particle-level spectra back to the detector level and comparing them with the data. Typical differences are only 1--2\%, but the data are precise enough to make them statistically significant ($p<10^{-10}$). They arise mostly from the simulated shape of the $\pTh$ spectra within the bins. Adjusting this shape to the data shifts the result, and the shift is included as an uncertainty. A smaller uncertainty covers the track yield as a function of laboratory $p_{T}$ and $\eta$.
 
-The total uncertainty is the quadrature sum of all components. Its median is 8.6\% for $\hplus$ and 9.3\% for $\hminus$, and it ranges from 4.7\% to 108\% ($\hplus$) and 128\% ($\hminus$); 57\% of the bins have a total uncertainty below 10\%. The luminosity, background-normalization, and low-$\Qsq$ components are fully correlated across all bins and between the charges. The correlations of the other components between bins and between the charges are included in the covariance matrices, which are positive definite and are provided with the tabulated results.
+The total uncertainty is the quadrature sum of all sources. Its median is 7.9\% for $\hplus$ and 8.5\% for $\hminus$, and 61\% of the bins are measured to better than 10\%. The most precise bins reach 4.0\%. The least precise, at $z>0.7$, have uncertainties of up to 68\% for $\hplus$ and 163\% for $\hminus$.
 
-\begin{table}[t]
-\centering
-\caption{Uncertainty components and their median relative size over the 245 bins of each charge. Each median refers to that component alone, so the medians do not add in quadrature to the median total. ``Background subtraction'' combines the four terms described in the text. The low-$\Qsq$ component is small in most bins and reaches a relative uncertainty of up to 3.6\% in individual bins.}
-\label{tab:syst}
-\begin{tabular}{lcc}
-\toprule
-Component & $\hplus$ (\%) & $\hminus$ (\%) \\
-\midrule
-Statistical & 3.8 & 4.1 \\
-Background subtraction & 3.6 & 3.8 \\
-Luminosity & 2.7 & 2.7 \\
-Scattered-lepton energy & 2.7 & 2.8 \\
-Unfolding model & 1.4 & 1.4 \\
-Unfolding closure & 1.3 & 1.1 \\
-Hadron-azimuth prior & 1.0 & 1.0 \\
-Response-matrix simulation statistics & 0.83 & 0.89 \\
-Hadron loss in detector material & 0.76 & 0.77 \\
-Unfolding regularization & 0.67 & 0.62 \\
-Hadronic energy scale, jets & 0.59 & 0.65 \\
-Tracking efficiency & 0.51 & 0.51 \\
-Hadronic $E-p_{z}$ resolution & 0.42 & 0.40 \\
-Radiative correction, statistical & 0.41 & 0.44 \\
-Radiative correction, generator difference & 0.27 & 0.29 \\
-Scattered-lepton polar angle & 0.27 & 0.28 \\
-$(\Qsq,x)$ bin-edge migrations & 0.22 & 0.25 \\
-Hadronic energy scale, remaining clusters & 0.14 & 0.14 \\
-Hadronic polar angle & 0.10 & 0.12 \\
-Non-primary track normalization & 0.077 & 0.061 \\
-Detector-interaction removal & 0.030 & 0.025 \\
-Low-$\Qsq$ normalization & $<0.001$ & $<0.001$ \\
-\midrule
-Total & 8.6 & 9.3 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[p]
-\centering
-\includegraphics[page=1,width=\textwidth,height=0.42\textheight,keepaspectratio]{figures/fig_syst_uncertainty_sources_esigmaphotonxf_20261029_ylim015.pdf}\\[4pt]
-\includegraphics[page=2,width=\textwidth,height=0.42\textheight,keepaspectratio]{figures/fig_syst_uncertainty_sources_esigmaphotonxf_20261029_ylim015.pdf}
-\caption{Relative uncertainty components and their quadrature sum versus $\pTh$ for $\hplus$ (upper) and $\hminus$ (lower), shown up to 15\%.}
-\label{fig:syst}
-\end{figure}
-
-Variations of the track and event selection test the stability of the result (Table~\ref{tab:robust}). A new response is built for each variation, and the data are unfolded again. Changing the distance-of-closest-approach requirement to $1~\mathrm{cm}$ changes the result by at most 5.3\%, and to $3~\mathrm{cm}$ by less than 0.01\%. Lowering the minimum laboratory transverse momentum changes it by at most 6.0\%. Lowering the $E-p_{z}$ requirement to $25~\GeV$ changes it by at most 28\%. The tight requirement $|\mathrm{DCA}'|<0.3~\mathrm{cm}$, discussed above, changes it by at most 57\%. Tightening the pseudorapidity requirement has the largest effect, up to 83\%, and a few bins then have low statistics. It is the only variation with bins outside the total uncertainty of the nominal result, one bin for $\hplus$ and five for $\hminus$, or one and two when the statistical difference between the two samples is included. For all other variations, no bin lies outside the total uncertainty.
-
-\begin{table}[t]
-\centering
-\caption{Minimum, median, and maximum over the 490 bins of the ratio of the cross section with a varied selection to that with the nominal selection.}
-\label{tab:robust}
-\begin{tabular}{llccc}
-\toprule
-Variation & Change & Minimum & Median & Maximum \\
-\midrule
-Track $p_{T}$ & $p_{T}>0.15\to0.10~\GeV$ & 0.940 & 1.001 & 1.055 \\
-Track $\eta$ & $|\eta|<1.6\to1.4$ & 0.306 & 1.000 & 1.834 \\
-DCA & $|\mathrm{DCA}'|\sin\theta<2\to1~\mathrm{cm}$ & 0.947 & 1.000 & 1.013 \\
-DCA & $|\mathrm{DCA}'|\sin\theta<2\to3~\mathrm{cm}$ & 1.000 & 1.000 & 1.000 \\
-DCA & additional $|\mathrm{DCA}'|<0.3~\mathrm{cm}$ & 0.431 & 0.996 & 1.122 \\
-Event $E-p_{z}$ & $E-p_{z}>45\to25~\GeV$ & 0.944 & 0.998 & 1.283 \\
-\bottomrule
-\end{tabular}
-\end{table}
+The result is stable when the event and track selections are varied (Appendix~\ref{app:stability}). The integrated cross sections change most with a tight requirement on the distance of closest approach to the vertex, which removes secondary particles. It lowers them by 2.6\% for $\hplus$ and 1.6\% for $\hminus$. Of the 85 bins with a statistically significant shift, 13 move by more than the background uncertainty and none by more than the total uncertainty (Appendix~\ref{app:background}). Reducing the track range to $|\eta|<1.4$ shifts three $\hminus$ bins at $\pTh>2~\GeV$ by more than their total uncertainty (Appendix~\ref{app:stability}).
 
 %==============================================================================
 \section{Results}
@@ -309,132 +182,345 @@ Event $E-p_{z}$ & $E-p_{z}>45\to25~\GeV$ & 0.944 & 0.998 & 1.283 \\
 
 \subsection{Cross sections}
 
-The Born-level cross sections are shown in Figs.~\ref{fig:xsec_hp} and~\ref{fig:xsec_hm} as functions of $\pTh$ in the seven $z$ intervals of each $(\Qsq,x)$ cell, and are listed in Tables~\ref{tab:sidis-crosssections-noZ-pos-S0x0}--\ref{tab:sidis-crosssections-noZ-neg-S3x0} of the appendix. The cross-section densities span eleven orders of magnitude. Integrated over the measured phase space, the cross sections are
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_cross_sections.pdf}
+\caption{Born-level cross sections $\mathrm{d}^{4}\sigma/\mathrm{d}\Qsq\,\mathrm{d}x\,\mathrm{d}z\,\mathrm{d}\pTh$ versus $\pTh$ for $\hplus$ (left) and $\hminus$ (right) in the seven $(\Qsq,x)$ cells and seven $z$ intervals. The panels of each row share the vertical scale. Vertical bars show the total uncertainty, and some extend beyond the axis range. Horizontal bars show the bin width. Bins without a published value are left empty.}
+\label{fig:xsec}
+\end{figure*}
+
+The cross sections are shown in Fig.~\ref{fig:xsec} and listed in Table~\ref{tab:xsec}. Integrated over the measured phase space, they are
 \begin{equation}
-  \sigma(\hplus)=10.99~\nb, \qquad \sigma(\hminus)=10.68~\nb,
+  \sigma(\hplus)=10.68~\nb, \qquad \sigma(\hminus)=10.37~\nb.
 \end{equation}
-with normalization uncertainties of 2.7\% from the luminosity and $\pm1.0~\nb$ (9.1\%) for $\hplus$ and $\pm1.0~\nb$ (9.4\%) for $\hminus$ from the background subtraction. About 71\% of the cross section lies at $z<0.05$. Without the radiative correction, the integrated cross sections are $11.25~\nb$ and $10.93~\nb$. The $\pTh$ spectra harden markedly with increasing $z$. Between the lowest and highest $\pTh$ interval, the cross section falls by more than three orders of magnitude at $z<0.05$, but only by about one order of magnitude at $z>0.5$. This is expected when the hadron inherits a growing fraction $z$ of the transverse momentum of the fragmenting quark.
+The total uncertainty of each value is 6\%, mainly from the background subtraction ($\pm0.5~\nb$) and the luminosity (2.7\%). About 71\% of the cross section lies at $z<0.05$, since most hadrons carry only a small part of the energy of the struck quark.
 
-\begin{figure}[p]
+The $\pTh$ spectra become harder as $z$ grows. At $z<0.05$ the cross-section density falls by more than three orders of magnitude between the lowest and the highest $\pTh$ interval. At $z>0.5$ it falls by only about one order of magnitude. This is expected if a hadron inherits a fraction $z$ of the transverse momentum of its parent quark, which comes from the motion of the quark in the proton and from recoil against radiated gluons. Hadrons at large $z$ follow the quark most closely. At small $z$ the transverse momentum relative to the quark, acquired in hadronization, matters more.
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{figures/fig_results_born_xsec_vertical_noz_hplus_esigmaphotonxf_20261029.pdf}
-\caption{Born-level cross sections $\mathrm{d}^{4}\sigma/\mathrm{d}\Qsq\,\mathrm{d}x\,\mathrm{d}z\,\mathrm{d}\pTh$ for $\hplus$ versus $\pTh$ in the seven $(\Qsq,x)$ cells and seven $z$ intervals, at the Born level of single-photon exchange. Vertical bars show the total uncertainty; horizontal bars show the bin width.}
-\label{fig:xsec_hp}
-\end{figure}
+\includegraphics[width=\textwidth]{figures/fig_pt_integrated.pdf}
+\caption{Born-level cross sections $\mathrm{d}^{3}\sigma/\mathrm{d}\Qsq\,\mathrm{d}x\,\mathrm{d}z$ integrated over $0<\pTh<8~\GeV$ versus $z$ for $\hplus$ (left) and $\hminus$ (right) in the seven $(\Qsq,x)$ cells. Vertical bars show the total uncertainty, often smaller than the symbols, and horizontal bars the bin width.}
+\label{fig:xsec3d}
+\end{figure*}
 
-\begin{figure}[p]
+Figure~\ref{fig:xsec3d} shows the cross sections integrated over $0<\pTh<8~\GeV$ as functions of $z$. They can be compared directly with calculations in collinear factorization, where the $z$ spectrum follows from the parton distributions and fragmentation functions. This makes them useful for fits of collinear fragmentation functions, at scales far above those of fixed-target SIDIS.
+
+The spectra fall steeply. Between $z<0.05$ and $z>0.7$ the density decreases by a factor of 3000 to 9000, depending on the cell and the charge. The correlations between the $\pTh$ bins are taken into account in the uncertainties, which have a median of 6.1\% for $\hplus$ and 6.6\% for $\hminus$ and are typically about 20\% at $z>0.7$. The values are listed in Table~\ref{tab:xsec3d_all}.
+
+\subsection{Charge asymmetry}
+\label{sec:results_asym}
+
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth,height=0.88\textheight,keepaspectratio]{figures/fig_results_born_xsec_vertical_noz_hminus_esigmaphotonxf_20261029.pdf}
-\caption{Born-level cross sections $\mathrm{d}^{4}\sigma/\mathrm{d}\Qsq\,\mathrm{d}x\,\mathrm{d}z\,\mathrm{d}\pTh$ for $\hminus$, as in Fig.~\ref{fig:xsec_hp}.}
-\label{fig:xsec_hm}
-\end{figure}
+\includegraphics[width=\textwidth]{figures/fig_charge_asymmetry.pdf}
+\caption{Charge asymmetry $\Ah$ at the Born level of single-photon exchange versus $\pTh$ in the seven $(\Qsq,x)$ cells. The $\pTh$ bins are shown equally spaced, with the $z$ intervals displaced within each bin. Vertical bars show the total uncertainty, including the correlations between the charges, and some extend beyond the axis range. Bins without a published value are left empty.}
+\label{fig:asym}
+\end{figure*}
 
-\subsection{Charge ratio}
+\input{tables/table_charge_asymmetry}
 
-Table~\ref{tab:ratio} gives the ratio $R=\sigma(\hplus)/\sigma(\hminus)$ integrated over $\pTh$ for $z>0.2$, and Fig.~\ref{fig:ratio} shows it in all bins of the measurement, at the same Born level of single-photon exchange. In the lowest-$x$ cell, $\hplus$ and $\hminus$ are produced at nearly equal rates, $R=1.02\pm0.01\pm0.01$, as expected when sea quarks and antiquarks are struck at similar rates. Within each $\Qsq$ interval, $R$ increases with $x$ and generally with $z$. For $\Qsq>1500~\GeVsq$ it reaches $1.49\pm0.03\pm0.02$ for $z>0.2$ and $2.52\pm0.24\pm0.12$ for $z>0.5$. This pattern reflects the growing dominance of valence $u$ quarks at large $x$ and the preference of a $u$ quark to fragment into a positive leading hadron at large $z$. The uncertainties of $R$ are obtained from the full covariance matrix, including the correlations between the two charges, so that the luminosity uncertainty cancels. The statistical uncertainty includes the correlation between the charges, and the systematic uncertainty includes the statistical uncertainty of the simulation.
+The charge asymmetry $\Ah$ is shown in Fig.~\ref{fig:asym} in all bins and given in Table~\ref{tab:asym} integrated over $\pTh$. It measures which quarks are struck and how much of their identity the hadron remembers. A $u$ quark fragments preferentially into a positive hadron such as a $\pi^{+}$, and a $d$ quark or $\bar{u}$ antiquark into a negative one. The preference is strongest when the hadron carries a large fraction of the quark energy, because such a hadron is likely to contain the struck quark.
 
-\begin{table}[t]
+The data show both effects. In the lowest-$x$ cell, where scattering from sea quarks and antiquarks dominates, positive and negative hadrons are produced at nearly equal rates, with $\Ah=0.011\pm0.004\pm0.007$ for $z>0.2$. Within each $\Qsq$ interval $\Ah$ increases with $x$, as valence quarks take over, and generally with $z$. For $\Qsq>1500~\GeVsq$ it reaches $0.197\pm0.013\pm0.008$ for $z>0.2$, which corresponds to about 1.5 positive hadrons per negative one, and $0.432\pm0.067\pm0.020$ for $z>0.5$. The large values reflect the dominance of the valence $u$ quark, which is enhanced over the $d$ quark by its number in the proton and by the square of its charge. The rise with $x$ is in line with the charge asymmetry of the hadronic final state observed earlier by H1 in different variables~\cite{H1:2009lef}.
+
+At fixed $\Qsq$, $x$, and $z$, the asymmetry shows no dependence on $\pTh$. A fit with a common slope in $\ln\pTh$ gives $-0.0013\pm0.0027$, so the $\pTh$ spectra of positive and negative hadrons have the same shape within the uncertainties.
+
+%==============================================================================
+\section{Comparison with predictions}
+\label{sec:theory}
+
+\subsection{Event generators}
+\label{sec:mc}
+
+Event generators model the full final state, from the hard scattering through the parton shower to hadronization. Figure~\ref{fig:mcratio} compares the $\hplus$ data with DJANGOH and RAPGAP, now without QED radiation, with PYTHIA~8.317~\cite{Bierlich:2022pfr}, and with SHERPA~3.0.3~\cite{Sherpa:2024mfk}. PYTHIA uses a dipole-recoil parton shower. SHERPA merges next-to-leading-order matrix elements of different jet multiplicity. Hadrons are formed with the Lund string model, except in SHERPA, which uses cluster hadronization. All predictions include $\gamma$ and $Z$ exchange, so the data are corrected to that level with $c_{\mathrm{rad},\gamma Z}$. The SHERPA prediction is for $e^{+}p$ collisions only. The comparison for $\hminus$ is shown in Fig.~\ref{fig:mcratio_hm} in Appendix~\ref{app:selection}.
+
+\begin{figure*}[p]
 \centering
-\caption{Ratio $R=\sigma(\hplus)/\sigma(\hminus)$ integrated over $\pTh$, in the $(\Qsq,x)$ cells and for $z>0.2$ and four $z$ intervals. The first uncertainty is statistical and the second systematic, both from the full covariance matrix including the correlations between the charges.}
-\label{tab:ratio}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llccccc}
-\toprule
-$\Qsq$ (GeV$^{2}$) & $x$ & $z>0.2$ & $0.2<z<0.3$ & $0.3<z<0.5$ & $0.5<z<0.7$ & $0.7<z<1$ \\
-\midrule
-150--300 & 0.0021--0.0071 & $1.02\pm0.01\pm0.01$ & $1.02\pm0.01\pm0.01$ & $1.01\pm0.01\pm0.01$ & $1.11\pm0.04\pm0.02$ & $0.98\pm0.08\pm0.10$ \\
-150--300 & 0.0071--0.030 & $1.09\pm0.01\pm0.01$ & $1.06\pm0.01\pm0.01$ & $1.13\pm0.02\pm0.02$ & $1.20\pm0.04\pm0.03$ & $1.14\pm0.09\pm0.07$ \\
-300--700 & 0.0042--0.016 & $1.08\pm0.01\pm0.01$ & $1.04\pm0.02\pm0.01$ & $1.12\pm0.02\pm0.01$ & $1.29\pm0.06\pm0.03$ & $1.01\pm0.11\pm0.05$ \\
-300--700 & 0.016--0.069 & $1.20\pm0.01\pm0.01$ & $1.15\pm0.02\pm0.02$ & $1.23\pm0.02\pm0.02$ & $1.38\pm0.06\pm0.05$ & $1.97\pm0.21\pm0.21$ \\
-700--1500 & 0.0099--0.034 & $1.20\pm0.02\pm0.01$ & $1.14\pm0.03\pm0.01$ & $1.26\pm0.05\pm0.02$ & $1.39\pm0.11\pm0.06$ & $1.56\pm0.32\pm0.11$ \\
-700--1500 & 0.034--0.150 & $1.33\pm0.03\pm0.02$ & $1.19\pm0.04\pm0.03$ & $1.46\pm0.05\pm0.04$ & $1.81\pm0.15\pm0.08$ & $1.67\pm0.34\pm0.26$ \\
-1500--20\,000 & 0.021--1 & $1.49\pm0.03\pm0.02$ & $1.38\pm0.05\pm0.03$ & $1.49\pm0.06\pm0.04$ & $2.39\pm0.26\pm0.15$ & $3.25\pm0.82\pm0.31$ \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\includegraphics[width=\textwidth]{figures/fig_ratio_generators_hplus.pdf}
+\caption{Ratio of the predictions of RAPGAP, DJANGOH, PYTHIA~8, and SHERPA~3 to the measured $\hplus$ cross sections versus $\pTh$. Each panel is one $(\Qsq,x)$ cell, divided into the seven $z$ intervals. The $\pTh$ bins are drawn with equal width. The data are corrected to the Born level with $\gamma$ and $Z$ exchange. The shaded band shows the total uncertainty of the data. Arrows mark ratios above 2.1. Bins without a published value are left empty.}
+\label{fig:mcratio}
+\end{figure*}
 
-\begin{figure}[p]
+Summed over all bins and both charges, the ratio of prediction to data is 0.98 for RAPGAP, 0.95 for DJANGOH, 1.09 for SHERPA, and 0.83 for PYTHIA. The differences lie in the shapes. PYTHIA produces too few hadrons at $z<0.05$ and too many at large $z$, so its $z$ spectrum is too hard. At $\Qsq<700~\GeVsq$ it exceeds the data by 25--37\% for $0.3<z<0.5$ and $\pTh<1~\GeV$. For $z>0.7$ and $\pTh<2~\GeV$ the excess reaches factors of 1.5 to 3.0 for $\hplus$ and 1.8 to 3.7 for $\hminus$. The $\pTh$ spectra of RAPGAP are too soft. SHERPA is closest to the data overall, with half of its ratios between 0.92 and 1.13. The deviations of all four generators are largest at $z>0.7$, where a single hadron takes most of the energy of the quark. This region is sensitive to the details of the hadronization models and can be used to tune them.
+
+\subsection{TMD factorization: MAPTMD24}
+\label{sec:calc}
+
+Figures~\ref{fig:mapratio} and~\ref{fig:mapratio_hm} compare the $\hplus$ and $\hminus$ data with two calculations based on global fits. The first uses the MAPTMD24 fit~\cite{Bacchetta:2024qre} in TMD factorization, calculated for single-photon exchange. \draft{[$\alpha_{\mathrm{em}}$ convention to be confirmed.]} The fit includes SIDIS data at $\Qsq\le81~\GeVsq$ and $0.2<z<0.7$, together with Drell--Yan data that include $Z$ production. The comparison tests how well the fit predicts SIDIS at scales far above those of its SIDIS input. The predictions cover 230 bins, mostly at small $\pTh$, of which 92 are outside the $z$ range of the fit.
+
+\begin{figure*}[p]
 \centering
-\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/fig_ratio_hplus_hminus_bornnoZ_esigmaphotonxf_20261029.pdf}
-\caption{Ratio $R=\sigma(\hplus)/\sigma(\hminus)$ versus $\pTh$ in the seven $(\Qsq,x)$ cells (rows) and seven $z$ intervals (columns). The ratio is at the Born level of single-photon exchange, with $\Cgam$ applied to each charge, as in Table~\ref{tab:ratio}. Inner bars show the statistical and outer bars the total uncertainty, both from the full covariance matrix including the correlations between the charges. Triangles mark points outside the displayed range.}
-\label{fig:ratio}
-\end{figure}
+\includegraphics[width=\textwidth,height=0.89\textheight,keepaspectratio]{figures/fig_ratio_map_jam_hplus.pdf}
+\caption{Ratio of the MAPTMD24 and JAM calculations to the measured $\hplus$ cross sections, in the panels of Fig.~\ref{fig:mcratio}. The data are corrected to the Born level of single-photon exchange for MAPTMD24 and of $\gamma$ and $Z$ exchange for JAM. Bars show the 68\% uncertainty interval of MAPTMD24 and the scale variation of JAM. One MAPTMD24 bar, at $z>0.7$, extends beyond the axis range. The shaded band shows the total uncertainty of the data. Points are shown where both a calculation and a published value exist.}
+\label{fig:mapratio}
+\end{figure*}
 
-\subsection{Comparison with predictions}
-
-The data are compared with the predictions of PYTHIA~8, SHERPA~3, DJANGOH, and RAPGAP, all without QED radiation from the lepton line (Fig.~\ref{fig:datamc}), and with the MAPTMD24 fit of TMD parton distributions and fragmentation functions~\cite{Bacchetta:2024qre} (Figs.~\ref{fig:map_hp} and~\ref{fig:map_hm}). The generators combine different parton showers with string (PYTHIA, DJANGOH, RAPGAP) or cluster (SHERPA) hadronization, and their predictions differ substantially across $z$ and $\pTh$. They are evaluated at the Born level with $\gamma$ and $Z$ exchange, and SHERPA for $e^{+}p$ collisions only. For the comparison in Fig.~\ref{fig:datamc}, the data are therefore corrected with $\Crad$ to the same level (Sec.~\ref{sec:radcorr}).
-
-PYTHIA exceeds the data at $\pTh<1~\GeV$ and $z>0.3$, by 10--35\% for $0.3<z<0.5$ and by up to a factor 2--3 at $z>0.7$. The median data/MC ratio over all 490 bins (not all shown) is 0.999 (PYTHIA), 0.996 (SHERPA), 1.117 (RAPGAP), and 1.054 (DJANGOH). SHERPA agrees with the data to a few per cent for $\Qsq<700~\GeVsq$ and lies about 10\% below them for $\Qsq>1500~\GeVsq$ (not shown).
-
-MAPTMD24 provides predictions in 230 of the 490 bins, with none at $z<0.05$ and sparse $\pTh$ coverage at large $z$, and is shown only in those bins. MAPTMD24 lies below the data, with a median MAPTMD24/data ratio of 0.95 over its 230 bins and $\chi^{2}/\mathrm{ndf}=2489/230$ for both charges with the full covariance (theory band not included). \draft{[$\alpha_{\mathrm{em}}$ convention of MAPTMD24 to be confirmed.]}
-
-\begin{figure}[p]
+\begin{figure*}[p]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_datamc_born_withZ_mc_hplus_q2lt700_esigmaphotonxf_20261029.pdf}
-\caption{Born-level cross sections for $\hplus$ in the four $(\Qsq,x)$ cells with $\Qsq<700~\GeVsq$, compared with PYTHIA~8, SHERPA~3, DJANGOH, and RAPGAP. Vertical bars show the total uncertainty. The data are corrected to the Born level including $Z$ exchange. The generators are evaluated without QED radiation, with non-radiative samples for DJANGOH and RAPGAP. SHERPA~3 uses a fixed $\alpha$ in the $G_{\mu}$ scheme and is for $e^{+}p$ only. Because $\Crad$ is computed with DJANGOH, the DJANGOH ratio equals that of the data before radiative correction to the radiative DJANGOH prediction and does not test the QED correction. Because $\Crad$ from DJANGOH and RAPGAP agree to better than 1\%, the RAPGAP ratio is insensitive to the QED correction and tests the non-radiative RAPGAP prediction. Lower panels show the ratio MC/data.}
-\label{fig:datamc}
-\end{figure}
+\includegraphics[width=\textwidth]{figures/fig_ratio_map_jam_hminus.pdf}
+\caption{As Fig.~\ref{fig:mapratio}, for $\hminus$. Arrows mark the two MAPTMD24 ratios above 1.7. The band is cut at 0.1 and 1.7 in three bins at $z>0.7$.}
+\label{fig:mapratio_hm}
+\end{figure*}
 
-\begin{figure}[p]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig_maptmd24_born_esigma_hplus_esigmaphotonxf_20261029.pdf}
-\caption{Born-level cross sections for $\hplus$ compared with MAPTMD24, with the ratio of data to prediction in the lower panels. The band shows the 68\% uncertainty interval of MAPTMD24. The data are at the photon-exchange Born level, and MAPTMD24 is a single-photon-exchange calculation. One ratio point lies outside the displayed range.}
-\label{fig:map_hp}
-\end{figure}
+MAPTMD24 reproduces the size of the cross section, with a median ratio of calculation to data of 0.97. This is a success for a prediction that starts from data at much lower $\Qsq$. The shape in $\pTh$ is less well described. The median ratio rises from 0.87 at $\pTh<0.5~\GeV$ to 1.13 at $1<\pTh<2~\GeV$, so the predicted spectra are too hard. One possible reason is that the fit overestimates the transverse momentum that QCD evolution adds between fixed-target and HERA scales.
 
-\begin{figure}[p]
+\begin{figure*}[t!]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/fig_maptmd24_born_esigma_hminus_esigmaphotonxf_20261029.pdf}
-\caption{As Fig.~\ref{fig:map_hp}, for $\hminus$.}
-\label{fig:map_hm}
-\end{figure}
+\includegraphics[width=\textwidth]{figures/fig_charge_asymmetry_maptmd24.pdf}
+\caption{Ratio of the measured $\Ah$ to the MAPTMD24 prediction, in the bins where the prediction exists. The predicted $\Ah$ is obtained from the ratio of the $\hplus$ and $\hminus$ cross sections, averaged over the replicas that represent the uncertainty of the fit. Vertical bars show the total uncertainty of the data and shaded bands the uncertainty of the prediction. Some extend beyond the axis range. The dashed line is at one and the dotted line at zero.}
+\label{fig:asym_map}
+\end{figure*}
+
+The fit also underestimates the difference between the charges, as Fig.~\ref{fig:asym_map} shows. The measured asymmetry $\Ah$ exceeds the prediction in 97 of 115 bins, with a median ratio of data to calculation of 1.44. At $z<0.1$ both are close to zero, so their ratio carries little information. Including these data in a fit would constrain both the evolution and the flavor dependence of the TMD fragmentation functions.
+
+\subsection{Collinear factorization: JAM}
+
+The second calculation~\cite{Sato:private} is performed in collinear factorization at $\mathcal{O}(\alpha_{s}^{2})$, which is next-to-leading order for hadrons at nonzero $\pTh$~\cite{Wang:2019bvb}. It uses parton distributions and fragmentation functions of the Jefferson Lab Angular Momentum (JAM) Collaboration, the latter fitted to charged-hadron data from COMPASS and from $e^{+}e^{-}$ annihilation. \draft{[References for the JAM distributions to be added.]} Without soft-gluon resummation the calculation diverges as $\pTh\to0$. It is provided for the 252 bins with $1<\pTh<8~\GeV$ and $z>0.05$ and is most reliable at high $\pTh$. It includes $Z$ exchange, and the data are corrected accordingly. \draft{[To be confirmed: $\alpha_{\mathrm{em}}$ convention (about 10\% in normalization) and treatment of weak decays.]}
+
+JAM lies about 30\% below the data. The summed ratio of calculation to data, 0.70, is the same for both charges and almost the same in each of the three $\pTh$ intervals. It varies only between 0.62 and 0.74 across the $(\Qsq,x)$ cells. The discrepancy is mainly one of normalization. The deficit is larger than the typical scale variation of 13\% and the uncertainty of 5.5\% from the parton distributions and fragmentation functions. At $z>0.5$ JAM falls more steeply with $\pTh$ than the data. Fixed-order calculations also fall below fixed-target SIDIS data at large $\pTh$~\cite{Gonzalez-Hernandez:2018ipj}. The present data show a deficit even at scales where perturbation theory should be more reliable.
+
+\subsection{Quantitative comparison}
+
+With the full covariance matrix of the data and no theory uncertainty, the comparison gives $\chi^{2}/\mathrm{ndf}=2227/230$ for MAPTMD24 and $382/252$ for JAM. The two values refer to different bins. Adding the theory uncertainty changes them by an amount that depends on its unknown correlation between bins. For MAPTMD24, $\chi^{2}$ falls to $684$ if the 68\% band is uncorrelated and to $1898$ if it is fully correlated, so the difference in shape remains significant in either case. For JAM, the corresponding values with the scale variation are $192$ and $380$. JAM is compatible with the data only if the scale uncertainty varies independently from bin to bin.
+
+%==============================================================================
+\section{Using the data}
+\label{sec:usage}
+
+The tabulated $\sigma_{\mathrm{bin}}$ should be compared with a calculation at the Born level of single-photon exchange with $\alpha(0)$. The calculation should be integrated over the bin within $0.1<y<0.7$, for all charged hadrons as defined in Sec.~\ref{sec:kinematics} with $x_{F}<0$. The $y$ requirement cuts into the rectangular $(\Qsq,x)$ cells, but the densities are obtained by dividing by the full bin volume. A density calculated at the bin center cannot be compared directly with the data.
+
+Table~\ref{tab:xsec} gives both radiative corrections for every bin, so that the data can be converted to other levels. Calculations with $\gamma$ and $Z$ exchange and running $\alpha$ are compared with $\sigma_{\mathrm{bin}}\,c_{\mathrm{rad},\gamma Z}/c_{\mathrm{rad},\gamma}$, which has the same relative uncertainties as $\sigma_{\mathrm{bin}}$. Calculations that include QED radiation are compared with $\sigma_{\mathrm{bin}}/c_{\mathrm{rad},\gamma}$. Both factors apply to the combined $e^{\pm}p$ sample. Fits should use the full covariance matrix and should check the influence of the bins at $z>0.5$.
 
 %==============================================================================
 \section{Summary}
 \label{sec:summary}
 
-Cross sections for the semi-inclusive production of charged hadrons in deep-inelastic $ep$ scattering have been measured with the H1 detector at $150<\Qsq<20\,000~\GeVsq$ and $0.1<y<0.7$, using $351~\pbinv$ of data at $\sqrt{s}=319~\GeV$. The measurement is fully differential in $\Qsq$, $x$, $z$, and $\pTh$, separate for positive and negative hadrons, and corrected to the Born level of single-photon exchange, in 490 bins with median total uncertainties of 8.6\% ($\hplus$) and 9.3\% ($\hminus$). The $\pTh$ spectra harden strongly with $z$. The ratio of positive to negative hadrons rises with $x$ and $z$, from unity at low $x$ to about 2.5 at large $z$ for $\Qsq>1500~\GeVsq$, as expected from valence $u$-quark dominance and favoured fragmentation. The measurement extends SIDIS by more than two orders of magnitude in $\Qsq$, to the scales of the $Z$-boson Drell--Yan data used in global TMD analyses. It provides a high-$\Qsq$ reference for TMD factorization and evolution and for the modelling of hadronization in event generators, ahead of the Electron-Ion Collider.
+Charged-hadron production in deep-inelastic $ep$ scattering has been measured with the H1 detector at $150<\Qsq<20\,000~\GeVsq$. The cross sections are differential in $\Qsq$, $x$, $z$, and $\pTh$, separate for positive and negative hadrons, and cover 242 bins per charge with a median uncertainty of about 8\%.
 
-\section*{Acknowledgements}
-\draft{[Standard H1 acknowledgements.]}
+The data show how the final state reflects the struck quark. Hadrons that carry more of the quark energy have harder $\pTh$ spectra. Positive and negative hadrons are equally frequent at low $x$, where sea quarks dominate. At $\Qsq>1500~\GeVsq$ the charge asymmetry reaches 0.20 for $z>0.2$ and 0.43 for $z>0.5$, as expected when the valence $u$ quark is struck.
 
-\bibliographystyle{unsrt}
+No prediction describes all of the data. Event generators reproduce the summed cross section to within 17\% but not the spectra at large $z$. The MAPTMD24 fit, extrapolated from fixed-target SIDIS data, gives the right overall size but $\pTh$ spectra that are too hard and a charge asymmetry that is too small. The JAM calculation at $\mathcal{O}(\alpha_{s}^{2})$ lies about 30\% below the data at $\pTh>1~\GeV$.
+
+The highest-$\Qsq$ interval reaches $Q=141~\GeV$ and overlaps with the scales of the $Z$-boson Drell--Yan data used in TMD fits. The data allow TMD evolution to be tested at these scales in a process that involves fragmentation, and they provide a benchmark for models of hadronization.
+
+\section*{Acknowledgments}
+\draft{[Standard H1 text.]} We thank N.~Sato for the JAM calculation and the MAP Collaboration for the MAPTMD24 predictions.
+
+\section*{Data availability}
+The data accompany this paper in machine-readable form. \draft{[Record number.]} For each of the 484 published bins the files contain the cross section, the contribution of every source of uncertainty, both radiative corrections with their uncertainties, and the elastic $\rho^{0}$ fraction. The $484\times484$ covariance matrix covers both charges and their correlation. It is given in total, with and without the luminosity uncertainty, and separately for each source. Statistical and total covariance matrices are also given for $\Ah$, for the ratio of the $\hplus$ to the $\hminus$ cross section, and for the cross sections integrated over $\pTh$.
+
+\bibliographystyle{apsrev4-2}
 \bibliography{references}
 
 %==============================================================================
-\clearpage
 \appendix
+\section{Selection and simulated samples}
+\label{app:selection}
+
+\paragraph*{Events.} Only periods with all relevant detector components operational are used, and calorimeter regions with a trigger efficiency below 100\% are excluded. The scattered lepton must have a polar angle $\theta_{e'}<2.7~\mathrm{rad}$. Regions near the boundaries of calorimeter modules are removed by requiring an impact position along the beam axis of $-190<z_{\mathrm{impact}}<15~\mathrm{cm}$ or $z_{\mathrm{impact}}>25~\mathrm{cm}$ and, for $z_{\mathrm{impact}}<300~\mathrm{cm}$, an azimuthal angle within the calorimeter octant of $2^{\circ}<\phi_{\mathrm{octant}}<43^{\circ}$. The event vertex must lie within $35~\mathrm{cm}$ of the nominal interaction point along the beam axis. The luminosity refers to the same range, so this requirement does not restrict the cross section.
+
+Beam--gas interactions, beam-halo muons, and cosmic rays are rejected with the standard H1 timing and topological criteria and with the ratio of the transverse momenta of the hadronic final state and the lepton. This removes 0.29\% of the selected events. QED Compton events are rejected by excluding events with two electromagnetic clusters of more than $4~\GeV$ each and a summed energy above $18~\GeV$ that are back-to-back in azimuth, $-\cos\Delta\phi>0.95$.
+
+\paragraph*{Tracks.} Each track must have at least five hits in the CJC, a radial length of at least $5~\mathrm{cm}$, and a distance of closest approach to the vertex satisfying $|\mathrm{DCA}'|\sin\theta<2~\mathrm{cm}$. The prime indicates that the distance is measured in the plane transverse to the beam, for the track fitted without the vertex constraint. The pion mass is assumed in the calculation of $x_{F}$. The requirement on the angle to the scattered lepton also removes 0.11\% of the hadrons, which is corrected in the unfolding. The charge is misreconstructed for 0.34\% of the simulated tracks.
+
+\paragraph*{Samples with detector simulation.} The DJANGOH and RAPGAP samples are generated for $\Qsq>60~\GeVsq$ with the CTEQ6L parton distributions and correspond to $10.2$ and $8.9~\mathrm{fb}^{-1}$. Weights correct the trigger efficiency and the hadronic interaction cross sections in the detector material.
+
+\paragraph*{Samples for the comparison with the data.} PYTHIA is run with the NNPDF3.1 LO parton distributions~\cite{Ball:2017nwa}. SHERPA is run with MEPS@NLO merging of MC@NLO matrix elements with up to one extra jet, the NNPDF3.0 NNLO parton distributions~\cite{NNPDF:2014otw}, and a fixed $\alpha$ in the $G_{\mu}$ scheme. Both are generated without QED radiation from the lepton and are analyzed with Rivet~\cite{Bierlich:2019rhm} in the phase space of the measurement.
+
+\paragraph*{Generator comparison for $\hminus$.} Figure~\ref{fig:mcratio_hm} compares the $\hminus$ data with the event generators of Sec.~\ref{sec:mc}. The pattern is similar to that for $\hplus$ in Fig.~\ref{fig:mcratio}. The excess of PYTHIA at $z>0.7$ and low $\pTh$ is larger for $\hminus$ and reaches a factor of 3.7.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_ratio_generators_hminus.pdf}
+\caption{As Fig.~\ref{fig:mcratio}, for $\hminus$. The band is cut at 0.2 and 2.1 in three bins at $z>0.7$.}
+\label{fig:mcratio_hm}
+\end{figure*}
+
+%==============================================================================
+\section{Background studies}
+\label{app:background}
+
+Figure~\ref{fig:bgfrac} shows the predicted background fractions. In total, $288\,900$ tracks are subtracted. Decay products of charged kaons that decay in flight are kept as signal.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.86\textheight,keepaspectratio]{figures/fig_background_fractions.pdf}
+\caption{Fractions of the selected tracks attributed by the simulation to background. Solid lines show, for $\hplus$, the subtracted total and its contributions from electrons and positrons, decay products of neutral hadrons, and low-$\Qsq$ events. The dotted line shows the subtracted total for $\hminus$. The dashed line shows elastic $\rho^{0}$ production for $\hminus$, where it is largest, estimated with DIFFVM scaled by $s_{\mathrm{pred}}=0.127$ (Appendix~\ref{app:diffvm}) and not subtracted. Arrows mark fractions above 15\%. Bins without a published value are left empty.}
+\label{fig:bgfrac}
+\end{figure*}
+
+\paragraph*{Low-$\Qsq$ events.} Events from outside the measured range can enter the selection through resolution effects or QED radiation. Migrations from $60<\Qsq<150~\GeVsq$ are part of the simulated detector response. Events in which radiation lowers the $\Qsq$ calculated with the $\Sigma$ method to $4<\Qsq<60~\GeVsq$ are subtracted as background. This method derives the energy of the incoming lepton from the $E-p_{z}$ of the final state~\cite{Bassler:1994uq}. The subtracted events contribute 0.006\% of all tracks, but up to about 9\% in a single sparsely populated bin at $z>0.7$ and $\pTh>4~\GeV$. The samples start at a generated $\Qsq$ of $60~\GeVsq$, so migrations from events produced at lower $\Qsq$ are not included.
+
+\paragraph*{Fits to control regions.} Tracks from decays and conversions often miss the vertex, so tracks with a large distance of closest approach $\mathrm{DCA}'$ form a background-enriched control region. The simulated background was fitted to this region with the final selection, for each charge in four $\Qsq$ intervals. If the electron and neutral-hadron contributions are scaled separately, the two scale factors are almost fully anticorrelated and none of the eight fits is acceptable. With one common factor, three of them are. These prefer 1.6 to 2.0 times the simulated background, above the assigned range of $\pm50\%$. Because most of the fits fail, they do not determine the normalization.
+
+\paragraph*{Tight requirement on the distance of closest approach.} A more direct test is to remove secondary particles and repeat the analysis. The requirement $|\mathrm{DCA}'|<0.3~\mathrm{cm}$ is applied to the data, the response, and the background prediction. The resolution of $\mathrm{DCA}'$ improved between 2003 and 2007, so for this test the simulated run periods are weighted to the luminosities of the data. Of the 452 bins with at least 50 unfolded hadrons, 85 shift by more than three standard deviations, where 1.2 are expected by chance. Thirteen of these shifts exceed the background-normalization uncertainty, seven of them at $z<0.05$ and $0.5<\pTh<2~\GeV$. The largest relative to this uncertainty is a shift of 9.1\% for $\hminus$ at $\Qsq>1500~\GeVsq$, $0.3<z<0.5$, and $4<\pTh<8~\GeV$. None of the 85 shifts exceeds 76\% of the total uncertainty. Part of the shift is not caused by secondary particles: the resolution is worse in the data than in the simulation, most clearly in 2003--2004, where the integrated cross section for $\hplus$ falls by 4.8\%, compared with 1.8\% in the $e^{+}p$ data of 2006--2007.
+
+%==============================================================================
+\section{Elastic \texorpdfstring{$\rho^{0}$}{rho0} production}
+\label{app:diffvm}
+
+\paragraph*{Normalization.} The DIFFVM prediction is scaled by a factor $s_{\mathrm{pred}}=0.127\pm0.020$, obtained by extrapolating the elastic $\rho^{0}$ cross sections measured by H1~\cite{H1:2009cml} and ZEUS~\cite{ZEUS:2007iet} to the $\Qsq$ range of this measurement. The scaling is checked with 91 events that contain two tracks of opposite charge, with a summed energy fraction $0.9<z_{\mathrm{sum}}<1.1$ and a transverse-momentum imbalance between the lepton and the hadrons below $1~\GeV$. In the mass window $0.6<M_{\pi\pi}<0.85~\GeV$, 15 of them are observed. RAPGAP plus scaled DIFFVM predicts 21, and RAPGAP plus unscaled DIFFVM 77. A likelihood fit in $z_{\mathrm{sum}}$ and the transverse-momentum imbalance gives $s=0.077\pm0.142$, compatible with $s_{\mathrm{pred}}$. The $\phi$, $\omega$, and proton-dissociative $\rho^{0}$ channels are not estimated.
+
+\paragraph*{Subtraction.} Table~\ref{tab:rho0} lists the signed fraction $\epsilon_{i}f_{i}^{\mathrm{full}}$ by which elastic $\rho^{0}$ production changes the cross section in bin $i$. Here $f_{i}^{\mathrm{full}}$ is the size of this fraction as predicted by the unscaled DIFFVM ($s=1$), and $\epsilon_{i}$ is its sign. Subtraction lowers the cross section where $\epsilon_{i}=+1$ and, through the unfolding, raises it where $\epsilon_{i}=-1$. To subtract the contribution at any of the levels of Sec.~\ref{sec:usage}, apply $\sigma\to\sigma\,(1-s\,\epsilon_{i}f_{i}^{\mathrm{full}})$ with the fitted $s=0.077$. The fitted factor is recommended because it is determined from two-track events of this measurement, whereas $s_{\mathrm{pred}}$ is extrapolated from lower $\Qsq$. Its larger uncertainty covers the predicted value. The $1\sigma$ uncertainty is $0.14\,f_{i}^{\mathrm{full}}$, the 95\% upper bound on the contribution is $0.41\,f_{i}^{\mathrm{full}}$, and the correlation between bins $i$ and $j$ of either charge is $\epsilon_{i}\epsilon_{j}$. For $z>0.7$ and $\pTh<0.5~\GeV$ in the cell of lowest $\Qsq$ and $x$, the 95\% bound is recommended for both charges, because more exclusive two-track events are observed there than the fit predicts.
+
+\begin{table*}[t]
+\centering
+\caption{Signed fraction $\epsilon_{i}f_{i}^{\mathrm{full}}$ of elastic $\rho^{0}$ production in the unfolded cross section, in percent, as predicted by DIFFVM without rescaling. The 92 bins with $f_{i}^{\mathrm{full}}\ge0.1\%$ are listed, 44 for $\hplus$ and 48 for $\hminus$. A dash marks a smaller fraction, and intervals without any listed bin are omitted. The fractions must be multiplied by $s=0.077$ for the subtraction (see text).}
+\label{tab:rho0}
+\begin{ruledtabular}
+\input{tables/table_rho0_fractions}
+\end{ruledtabular}
+\end{table*}
+
+%==============================================================================
+\section{Unfolding and its validation}
+\label{app:unfolding}
+
+\paragraph*{Response.} The particle level of the response includes QED radiation, with the kinematic variables calculated from the exchanged virtual photon, and is restricted to $E-p_{z}>45~\GeV$. The radiative correction removes this restriction. Tracks from events outside it are treated as unmatched, that is, as tracks without a corresponding hadron in the measured phase space. A matched track with the wrong charge stays in the response of its generated charge.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_closure.pdf}
+\caption{Cross-generator closure of the unfolding for $\hplus$. Detector-level DJANGOH events unfolded with the RAPGAP response and detector-level RAPGAP events unfolded with the DJANGOH response are divided by the particle-level prediction of the input generator. The shaded band shows the total uncertainty of the data and is cut at 0.5 and 1.5 in some bins at $z>0.7$. An arrow marks the one ratio above 1.5 (1.77). Bins without a published value are left empty.}
+\label{fig:closure}
+\end{figure*}
+
+\paragraph*{Purity.} The purity is the fraction of tracks reconstructed in a bin that originate from the same particle-level bin. It is lowest at high $x$ and high $\pTh$, where the direction of the virtual photon is less well measured and tracks migrate from the more populated low-$\pTh$ region. The smallest values are 9.6\% for $\hplus$ and 10.8\% for $\hminus$ with RAPGAP, and 6.3\% and 9.0\% with DJANGOH.
+
+\paragraph*{Extrapolation.} Hadrons at $\eta>1.6$ make up 26.6\% of the integrated cross section, hadrons at $\eta<-1.6$ 1.5\%, and hadrons within $|\eta|<1.6$ at $p_{T}<0.15~\GeV$ 4.4\%. The extrapolated share is 32.1\% with RAPGAP and 32.7\% with DJANGOH.
+
+\paragraph*{Closure between generators.} Figure~\ref{fig:closure} shows the result of unfolding one generator with the response of the other for $\hplus$. For $\Qsq<700~\GeVsq$ all bins are recovered to within 14\%. The largest deviation at $z<0.05$ is 13\%, for $\hminus$ (not shown), at $\Qsq>1500~\GeVsq$ and $4<\pTh<8~\GeV$. The largest overall, 77\%, occurs for $\hplus$ at $\Qsq>1500~\GeVsq$, $z>0.7$, and $4<\pTh<8~\GeV$, where the total uncertainty of the data is 67\%.
+
+\paragraph*{Comparison with TUnfold.} The regularized unfolding uses a fixed regularization strength of $\tau=10^{-5}$ and the mean of both responses. The median difference from the central result is 2.3\% per bin for $\hplus$ and 1.9\% for $\hminus$. Three ($\hplus$) and six ($\hminus$) of the 242 bins differ by more than two standard deviations, at most by 3.4. The standard deviation combines the statistical uncertainties of both methods with the regularization and model uncertainties of TUnfold. The differences are larger than fluctuations of the data alone would produce and reflect how each method treats poorly constrained bins. TUnfold returns negative values in 17 bins, which are set to zero.
+
+\paragraph*{Description of the data at detector level.} The simulated response is tested by asking whether any particle-level spectrum, folded with it, describes the data. The test uses detector-level bins of half the width in $\pTh$. With the RAPGAP response the best spectrum gives $\chi^{2}/\mathrm{ndf}=507/224$ for $\hplus$ and $487/219$ for $\hminus$, where only statistical uncertainties are included, and the agreement is worse with DJANGOH. If the slope of the simulated $\pTh$ spectrum within the bins is fitted as well, the values for RAPGAP fall to $284/189$ and $201/184$, so this shape explains most of the disagreement. At $z<0.05$ an average difference below 1\% remains, well inside the total uncertainty. The shift of the cross section from a more flexible adjustment of the shape, with a median of 1.0\% for $\hplus$ and 1.1\% for $\hminus$, is assigned as an uncertainty.
+
+\paragraph*{Resolution in $\pTh$.} The $\pTh$ resolution depends on how well the direction of the virtual photon is known. The $E-p_{z}$ distribution, which tests this, is about 3\% wider in data than in simulation. Adding the largest smearing that the data allow within one standard deviation changes the cross section by 0.5\% in the median, and by more than the assigned kinematic-reconstruction uncertainty in only five bins. The additional smearing of the photon direction inferred from the data is consistent with zero, so no further uncertainty is assigned.
+
+%==============================================================================
+\section{Systematic uncertainties and correlations}
+\label{app:systematics}
+
+Table~\ref{tab:syst} lists all sources with their variations and median sizes. Figure~\ref{fig:syst} shows how they depend on $\pTh$, combined into six groups. The statistical group contains the statistics of the data and of the response simulation, and the unfolding group the other entries of the first block of the table. The kinematic-reconstruction group combines the lepton and hadronic-final-state blocks. The other groups are the tracking, background, and normalization blocks.
+
+\begin{table*}[t]
+\centering
+\caption{Sources of uncertainty, the variations applied, and their median relative sizes over the 242 bins of each charge, in percent of the cross section. The medians are taken separately for each source and do not add in quadrature to the median total.}
+\label{tab:syst}
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{5.2cm}p{9.4cm}rr@{}}
+\toprule
+Source & Variation or evaluation & $\hplus$ (\%) & $\hminus$ (\%) \\
+\midrule
+\multicolumn{4}{l}{\textit{Unfolding and model}} \\
+Data statistics & event-by-event covariance of the counts; Poisson uncertainty of the $N$ tracks if larger ($1/\sqrt{N}$, or symmetrized 68\% Garwood interval for $N\le10$) & 4.1 & 4.4 \\
+MC model dependence & half of RAPGAP--DJANGOH & 1.4 & 1.4 \\
+Regularization & 3 and 5 iterations & 0.65 & 0.59 \\
+Closure & two particle-level spectra, 1000 pseudo-experiments each & 1.3 & 1.1 \\
+Response MC statistics & 200 replicas & 0.82 & 0.89 \\
+$\phih$ prior & flat $\phih$ distribution & 1.0 & 1.0 \\
+Extrapolation & two shape variations; medians of the 26 ($\hplus$) and 29 ($\hminus$) bins where assigned & 2.7 & 2.8 \\
+$\pTh$ shape within bins & shape adjusted to the data & 1.0 & 1.1 \\
+\midrule
+\multicolumn{4}{l}{\textit{Lepton reconstruction}} \\
+Electron energy scale & $\pm1\%$ & 2.7 & 2.7 \\
+Electron polar angle & $\pm1~\mathrm{mrad}$ & 0.27 & 0.28 \\
+Migration in $\Qsq$ and $x$ & RAPGAP--DJANGOH & 0.24 & 0.25 \\
+\midrule
+\multicolumn{4}{l}{\textit{Hadronic final state}} \\
+Jet energy scale & $\pm1\%$ & 0.58 & 0.64 \\
+Non-jet energy scale & $\pm1\%$ & 0.14 & 0.14 \\
+$\Sigma_{h}$ resolution & smearing to the data resolution & 0.42 & 0.40 \\
+Hadronic polar angle & $\pm1~\mathrm{mrad}$ & 0.10 & 0.12 \\
+\midrule
+\multicolumn{4}{l}{\textit{Tracking}} \\
+Track finding efficiency & 0.5\% & 0.51 & 0.51 \\
+Secondary interaction removal & model and statistical uncertainty & 0.030 & 0.026 \\
+Secondary interaction normalization & $\pm100\%$ & 0.079 & 0.061 \\
+Hadron loss in material & $\pm100\%$ & 0.75 & 0.77 \\
+Track yield & data/simulation in laboratory $p_{T}$ and $\eta$ & 0.30 & 0.61 \\
+\midrule
+\multicolumn{4}{l}{\textit{Background}} \\
+Generator model & half of RAPGAP--DJANGOH & 0.22 & 0.26 \\
+Subtraction stage & before and after unfolding & 0.19 & 0.21 \\
+Unmatched tracks & 1.8\% of their fraction & 0.078 & 0.077 \\
+Background normalization & $\pm50\%$ & 1.8 & 1.9 \\
+Low-$\Qsq$ background normalization & $\pm30\%$ & $<0.001$ & $<0.001$ \\
+\midrule
+\multicolumn{4}{l}{\textit{Normalization and corrections}} \\
+Luminosity & 2.7\% & 2.7 & 2.7 \\
+QED correction: model & half of RAPGAP--DJANGOH, smoothed in $\pTh$ & 0.27 & 0.29 \\
+QED correction: MC statistics & DJANGOH sample & 0.40 & 0.43 \\
+\midrule
+Total & quadrature sum & 7.9 & 8.5 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_uncertainties.pdf}
+\caption{Relative uncertainties of the $\hplus$ cross sections, with the sources of Table~\ref{tab:syst} combined in quadrature into six groups, and the total uncertainty for both charges. Values below 0.4\% are not shown. Bins without a published value are left empty.}
+\label{fig:syst}
+\end{figure*}
+
+\paragraph*{Unfolding.} The model uncertainty is replaced by the statistical precision of the RAPGAP--DJANGOH difference if that is larger. The regularization uncertainty is half the difference between the results after three and five iterations, and the uncertainty for the $\phih$ prior is half the larger of the shifts found with the two generators. The closure uncertainty is the root mean square of the average biases in pseudo-experiments with two particle-level spectra, one from DJANGOH and one adjusted to the data. The extrapolation uncertainty comes from two variations of the simulated spectra outside the track acceptance. It is assigned in the 55 bins where these change the result by more than the model uncertainties and increase the total uncertainty by at least 5\%.
+
+\paragraph*{Lepton and hadronic final state.} The energy scales of the hadronic final state inside and outside jets are varied separately. The hadronic contribution $\Sigma_{h}$ to $E-p_{z}$ is smeared in the simulation to match the resolution in the data.
+
+\paragraph*{Tracks and background.} The probability for a hadron to be lost through an interaction in the detector material, and separately the number of secondary tracks from such interactions, are varied by $\pm100\%$. The track-yield uncertainty covers the remaining difference between data and simulation in the number of tracks as a function of laboratory $p_{T}$ and $\eta$. The decay products of other weakly decaying hyperons, which are removed in the unfolding, are varied together with the background normalization.
+
+\paragraph*{Radiative correction.} The uncertainty is half the difference between RAPGAP and DJANGOH in $c_{\mathrm{rad},\gamma Z}$, smoothed along $\pTh$, and is at most 6.2\%. The same relative uncertainty is applied to $c_{\mathrm{rad},\gamma}$, because RAPGAP is not available without $Z$ exchange.
+
+\paragraph*{Correlations between bins.} The luminosity, background-normalization, and low-$\Qsq$ uncertainties are fully correlated across all bins and between the charges, as are the signed shifts for the extrapolation, the $\pTh$ shape, and the track yield. The following sources are uncorrelated between bins: the track-finding efficiency, the $\phih$ prior, the migration in $\Qsq$ and $x$, and the background uncertainties from the generator model, the subtraction stage, and the unmatched tracks. The statistical uncertainties of the radiative correction and of the removal of secondary interactions are also uncorrelated. The remaining systematic uncertainties are correlated across bins.
+
+The statistical matrix of the data is obtained from the event-by-event covariance of the track counts, propagated through the unfolding for both charges together, and that of the response from replicas. The statistical correlation between $\hplus$ and $\hminus$ in the same bin has a median of 0.07 and reaches 0.76. Figure~\ref{fig:corr} shows the correlation matrix of the total uncertainty. Its off-diagonal elements range from $-0.54$ to $0.99$ with a median of 0.26, and the median correlation between $\hplus$ and $\hminus$ in the same bin is 0.63.
+
+\paragraph*{Charge asymmetry.} For $\Ah$ in individual bins, effects that can differ between the charges are treated separately. The loss of hadrons in the detector material is taken as uncorrelated between $\hplus$ and $\hminus$, with an additional uncertainty of 1.5 times the estimated bound on the loss of protons and antiprotons. A possible difference between $\Lambda$ and $\bar{\Lambda}$ decays is covered by changing the subtracted background by 10\% in opposite directions for the two charges. Charge misidentification changes $\Ah$ by at most 0.018, which is taken as an uncertainty. The model uncertainty is the larger of the propagated one and half the RAPGAP--DJANGOH difference of $\Ah$. Together these terms raise the median total uncertainty of $\Ah$ from 0.034 to 0.036. They are included in Fig.~\ref{fig:asym} and in the covariance matrix provided for $\Ah$, but not in the $\pTh$-integrated values of Table~\ref{tab:asym}. Possible charge-dependent biases of the track curvature are not included.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_correlation_total.pdf}
+\caption{Correlation matrix of the total uncertainty of the 484 cross sections. Bins 0--244 are $\hplus$ and 245--489 $\hminus$. Only the lower half of the symmetric matrix is shown. Within each charge the bin number increases fastest with $\pTh$, then with $z$, and then with the $(\Qsq,x)$ cell (thin lines). The six bins without a published value are blank.}
+\label{fig:corr}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\caption{Minimum, median, and maximum over the 484 bins of the ratio of the cross section with a varied selection to that with the nominal selection. The variation of $|\eta|$ uses the mean of the results with the RAPGAP and DJANGOH responses and the others the RAPGAP response, in both the varied and the nominal result. For $|\mathrm{DCA}'|<0.3~\mathrm{cm}$ the simulated run periods are weighted to the luminosities of the data.}
+\label{tab:robust}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Varied requirement & Min. & Median & Max. \\
+\hline
+$p_{T}>0.10~\GeV$ & 0.996 & 1.001 & 1.024 \\
+$|\eta|<1.4$ & 0.786 & 1.000 & 1.312 \\
+$|\mathrm{DCA}'|\sin\theta<1~\mathrm{cm}$ & 0.947 & 1.000 & 1.012 \\
+$|\mathrm{DCA}'|\sin\theta<3~\mathrm{cm}$ & 1.000 & 1.000 & 1.000 \\
+$|\mathrm{DCA}'|<0.3~\mathrm{cm}$ & 0.865 & 0.996 & 1.120 \\
+$E-p_{z}>25~\GeV$ & 0.944 & 0.998 & 1.092 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+%==============================================================================
+\section{Variations of the selection}
+\label{app:stability}
+
+The stability of the result was tested by changing one requirement at a time, building a new response, and unfolding the data again. Table~\ref{tab:robust} gives the ratio of the varied to the nominal cross section. The median ratio stays within 0.5\% of unity in every case.
+
+The variation $|\eta|<1.4$ increases the extrapolated part of the cross section and so tests the extrapolation. The integrated cross sections change by less than 0.1\%. The shift exceeds the total uncertainty in three bins, all for $\hminus$ at $\pTh>2~\GeV$. In one of them it is statistically significant, with 4.6 standard deviations. For all other variations, no bin shifts by more than the total uncertainty. The luminosity fractions of the run periods differ slightly between data and simulation. Weighting the simulated periods to the data changes no nominal cross section by more than 6\% of its total uncertainty.
+
+%==============================================================================
+\par\vspace{0pt plus 1filll}
+\onecolumngrid
 \section{Tables of cross sections}
 \label{app:tables}
 
-Tables~\ref{tab:sidis-crosssections-noZ-pos-S0x0}--\ref{tab:sidis-crosssections-noZ-neg-S3x0} list the cross sections at the Born level of single-photon exchange, without $Z$ exchange, integrated over each bin, for $\hplus$ followed by $\hminus$. For each bin, the tables give the cross section, its statistical uncertainty, and its systematic uncertainty, together with the applied correction factor $\Cgam$ and the bin volume. The systematic uncertainty is the quadrature sum of all components except the statistical uncertainties of the data and of the radiative correction; the latter is included in the uncertainty of the correction factors. The values are preliminary.
+Table~\ref{tab:xsec} lists the cross sections in the 484 published bins with both radiative corrections, and Table~\ref{tab:xsec3d_all} the cross sections integrated over $0<\pTh<8~\GeV$. A separate unfolding in $(\Qsq,x,z)$ agrees with the integrated values to within 3\% in each bin for $z<0.7$ and within about 10\% for $z>0.7$.
 
-\begingroup
-\makeatletter
-\def\@floatboxreset{\reset@font\footnotesize\@setminipage}
-\makeatother
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_pos_S0_x0}
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_pos_S0_x1}
-\clearpage
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_pos_S1_x0}
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_pos_S1_x1}
-\clearpage
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_pos_S2_x0}
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_pos_S2_x1}
-\clearpage
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_pos_S3_x0}
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_neg_S0_x0}
-\clearpage
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_neg_S0_x1}
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_neg_S1_x0}
-\clearpage
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_neg_S1_x1}
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_neg_S2_x0}
-\clearpage
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_neg_S2_x1}
-\input{tables/highQ2_z005_esigmaphotonxf_born_public_2026-10-29_noZ/blocks/block_noZ_neg_S3_x0}
-\endgroup
-
+\input{tables/table_cross_sections_crad}
+\input{tables/table_pt_integrated_both}
 \end{document}
